@@ -1,1225 +1,684 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#09090b" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>리버 리셋 (Liver Reset)</title>
+  <meta name="theme-color" content="#0b0f14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="리버 리셋" />
-  <title>리버 리셋 (Liver Reset)</title>
-
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Inter / Pretendard-like clean typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'Apple SD Gothic Neo', 'Noto Sans KR', 'sans-serif'],
-          },
-          colors: {
-            zinc: {
-              925: '#111114',
-              950: '#09090b',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
   <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
+    :root {
+      color-scheme: dark;
     }
-    html, body {
-      background-color: #09090b;
-      color: #f4f4f5;
-      font-family: 'Inter', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    body {
+      background-color: #0b0f14;
+      color: #f3f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
     }
-    /* Custom scrollbar hiding for sleek mobile UI */
-    .no-scrollbar::-webkit-scrollbar {
+    .tab-content {
       display: none;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    .tab-content.active {
+      display: block;
     }
-    /* Smooth SVG gauge animation */
-    .gauge-ring {
-      transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.5s ease;
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.5s ease, stroke 0.4s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
     }
-    /* Subtle modal slide-up */
-    @keyframes slideUp {
-      from { transform: translateY(100%); opacity: 0.6; }
-      to { transform: translateY(0); opacity: 1; }
+    .bar-fill {
+      transition: width 0.5s ease;
     }
-    .animate-slide-up {
-      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    .card {
+      background: #131920;
+      border: 1px solid #222c38;
+      border-radius: 1rem;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+    .nav-btn.active {
+      color: #34d399;
     }
-    .animate-fade-in {
-      animation: fadeIn 0.2s ease-out;
+    .pb-safe {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
     }
   </style>
 </head>
-<body class="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col items-center">
+<body class="min-h-screen flex flex-col">
 
-  <!-- App Shell (Mobile-first centered container) -->
-  <div class="w-full max-w-md min-h-screen flex flex-col relative bg-zinc-950">
-
-    <!-- Top Header -->
-    <header class="sticky top-0 z-30 bg-zinc-950/85 backdrop-blur-md border-b border-zinc-800/70 px-5 pt-4 pb-3 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div id="headerIconWrap" class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center transition-colors duration-300">
-          <!-- Leaf/Liver Reset SVG Icon -->
-          <svg id="headerIcon" class="w-5 h-5 text-emerald-400 transition-colors duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
-            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
-          </svg>
-        </div>
-        <div>
-          <h1 class="text-base font-bold tracking-tight text-white leading-tight">리버 리셋</h1>
-          <p class="text-[11px] text-zinc-400 leading-tight">Liver Reset</p>
-        </div>
+  <!-- 상단 헤더 -->
+  <header class="sticky top-0 z-30 bg-[#0b0f14]/90 backdrop-blur border-b border-[#1f2933] px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div id="headerIconBg" class="w-9 h-9 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c4 3 7 7 7 11a7 7 0 11-14 0c0-4 3-8 7-11z" />
+        </svg>
       </div>
-
-      <!-- Compact status pill -->
-      <div id="headerStatusBadge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 transition-colors duration-300">
-        금주 중
-      </div>
-    </header>
-
-    <!-- Main Scrollable Content (safe bottom padding for fixed nav) -->
-    <main class="flex-1 px-4 pt-4 pb-28 overflow-y-auto no-scrollbar">
-
-      <!-- ===================================================== -->
-      <!-- TAB 1: 대시보드 (Dashboard)                           -->
-      <!-- ===================================================== -->
-      <section id="tab-dashboard" class="space-y-4">
-        <!-- Main Status Card with Circular Gauge -->
-        <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5 flex flex-col items-center relative overflow-hidden">
-          <!-- Subtle radial ambient glow -->
-          <div id="gaugeGlow" class="absolute -top-16 w-56 h-56 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none transition-colors duration-500"></div>
-
-          <!-- Top Status Badge -->
-          <div id="mainStatusBadge" class="relative z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-5 transition-colors duration-300">
-            <span id="mainStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="mainStatusText">해독 완료 · 금주 유지 중</span>
-          </div>
-
-          <!-- Circular SVG Gauge -->
-          <div class="relative w-56 h-56 flex items-center justify-center z-10">
-            <svg class="w-full h-full -rotate-90" viewBox="0 0 220 220">
-              <!-- Track -->
-              <circle
-                cx="110" cy="110" r="94"
-                fill="none"
-                stroke="#27272a"
-                stroke-width="14"
-              />
-              <!-- Progress Ring -->
-              <circle
-                id="gaugeProgressRing"
-                class="gauge-ring"
-                cx="110" cy="110" r="94"
-                fill="none"
-                stroke="#10b981"
-                stroke-width="14"
-                stroke-linecap="round"
-                stroke-dasharray="590.62"
-                stroke-dashoffset="0"
-              />
-            </svg>
-
-            <!-- Center Text -->
-            <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-              <span id="gaugePercentText" class="text-4xl font-extrabold tracking-tight text-white tabular-nums">100%</span>
-              <span id="gaugeLabelText" class="text-xs font-medium text-emerald-400 mt-1">해독 완료</span>
-              <span id="gaugeTimerText" class="text-[11px] text-zinc-400 mt-2 font-medium tabular-nums">연속 금주 0일 0시간</span>
-            </div>
-          </div>
-
-          <!-- Quick Action Buttons -->
-          <div class="w-full grid grid-cols-2 gap-3 mt-6 relative z-10">
-            <button id="btnQuickDrink" type="button" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 active:scale-[0.98] border border-amber-500/35 text-amber-300 font-semibold text-sm transition">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-              </svg>
-              <span>음주 기록하기</span>
-            </button>
-
-            <button id="btnTodaySober" type="button" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-[0.98] border border-emerald-500/35 text-emerald-300 font-semibold text-sm transition">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span id="btnTodaySoberText">오늘 금주 체크</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 신체 회복 지수 Summary Card -->
-        <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5">
-          <div class="flex items-center justify-between mb-3">
-            <div>
-              <h2 class="text-sm font-bold text-white">신체 회복 지수</h2>
-              <p class="text-[11px] text-zinc-400 mt-0.5">누적 금주와 음주 간격에 따라 변동</p>
-            </div>
-            <div class="text-right">
-              <span id="dashLongScore" class="text-2xl font-extrabold text-white tabular-nums">100</span>
-              <span class="text-xs font-semibold text-zinc-400">%</span>
-            </div>
-          </div>
-
-          <div class="w-full h-3 bg-zinc-800 rounded-full overflow-hidden">
-            <div id="dashLongScoreBar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-500" style="width: 100%;"></div>
-          </div>
-
-          <!-- Compact Metrics Row -->
-          <div class="grid grid-cols-3 gap-2.5 mt-4">
-            <div class="bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-3 text-center">
-              <p class="text-[10px] text-zinc-400 font-medium">연속 금주</p>
-              <p id="dashStreakDays" class="text-base font-bold text-white mt-0.5 tabular-nums">0일</p>
-            </div>
-            <div class="bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-3 text-center">
-              <p class="text-[10px] text-zinc-400 font-medium">이번 달 금주</p>
-              <p id="dashMonthSober" class="text-base font-bold text-emerald-400 mt-0.5 tabular-nums">0일</p>
-            </div>
-            <div class="bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-3 text-center">
-              <p class="text-[10px] text-zinc-400 font-medium">이번 달 음주</p>
-              <p id="dashMonthDrink" class="text-base font-bold text-amber-400 mt-0.5 tabular-nums">0일</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Recent Logs Preview -->
-        <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5">
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-sm font-bold text-white">최근 기록</h2>
-            <button type="button" data-go-tab="calendar" class="text-xs font-medium text-emerald-400 hover:text-emerald-300">캘린더 보기 →</button>
-          </div>
-          <div id="recentLogsList" class="space-y-2">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================== -->
-      <!-- TAB 2: 회복 리포트 (Recovery Report)                  -->
-      <!-- ===================================================== -->
-      <section id="tab-report" class="hidden space-y-4">
-        <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <h2 class="text-base font-bold text-white">회복 리포트</h2>
-              <p class="text-xs text-zinc-400 mt-0.5">신체 회복 지수 및 영역별 회복 현황</p>
-            </div>
-            <div class="px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-right">
-              <span class="block text-[10px] text-zinc-400">신체 회복 지수</span>
-              <span id="reportLongScore" class="text-lg font-extrabold text-emerald-400 tabular-nums">100.0%</span>
-            </div>
-          </div>
-
-          <!-- 4 Recovery Metrics -->
-          <div class="space-y-4">
-            <!-- 1. 수면 · 컨디션 (Special 0% -> 100% over 7 days logic) -->
-            <div class="bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-4">
-              <div class="flex items-center justify-between mb-1.5">
-                <div class="flex items-center gap-2">
-                  <span class="text-base">🌙</span>
-                  <span class="text-sm font-bold text-white">수면 · 컨디션</span>
-                </div>
-                <span id="metricSleepVal" class="text-sm font-bold text-indigo-400 tabular-nums">100%</span>
-              </div>
-              <div class="w-full h-2.5 bg-zinc-800 rounded-full overflow-hidden">
-                <div id="metricSleepBar" class="h-full rounded-full bg-indigo-400 transition-all duration-500" style="width: 100%;"></div>
-              </div>
-              <p id="metricSleepDesc" class="text-[11px] text-zinc-400 mt-2">
-                음주 직후 24시간 동안 0% · 이후 7일차까지 단계적 회복
-              </p>
-            </div>
-
-            <!-- 2. 간 회복도 -->
-            <div class="bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-4">
-              <div class="flex items-center justify-between mb-1.5">
-                <div class="flex items-center gap-2">
-                  <span class="text-base">🫀</span>
-                  <span class="text-sm font-bold text-white">간 회복도</span>
-                </div>
-                <span id="metricLiverVal" class="text-sm font-bold text-emerald-400 tabular-nums">100%</span>
-              </div>
-              <div class="w-full h-2.5 bg-zinc-800 rounded-full overflow-hidden">
-                <div id="metricLiverBar" class="h-full rounded-full bg-emerald-400 transition-all duration-500" style="width: 100%;"></div>
-              </div>
-              <p class="text-[11px] text-zinc-400 mt-2">신체 회복 지수에 연동되어 간세포 부담 완화를 추적합니다</p>
-            </div>
-
-            <!-- 3. 심혈관 부담 감소 -->
-            <div class="bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-4">
-              <div class="flex items-center justify-between mb-1.5">
-                <div class="flex items-center gap-2">
-                  <span class="text-base">💓</span>
-                  <span class="text-sm font-bold text-white">심혈관 부담 감소</span>
-                </div>
-                <span id="metricCardioVal" class="text-sm font-bold text-rose-400 tabular-nums">100%</span>
-              </div>
-              <div class="w-full h-2.5 bg-zinc-800 rounded-full overflow-hidden">
-                <div id="metricCardioBar" class="h-full rounded-full bg-rose-400 transition-all duration-500" style="width: 100%;"></div>
-              </div>
-              <p class="text-[11px] text-zinc-400 mt-2">혈압 안정화 및 심박수 부담 완화 지표입니다</p>
-            </div>
-
-            <!-- 4. 대사 · 체중 관리 -->
-            <div class="bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-4">
-              <div class="flex items-center justify-between mb-1.5">
-                <div class="flex items-center gap-2">
-                  <span class="text-base">⚡</span>
-                  <span class="text-sm font-bold text-white">대사 · 체중 관리</span>
-                </div>
-                <span id="metricMetaVal" class="text-sm font-bold text-amber-400 tabular-nums">100%</span>
-              </div>
-              <div class="w-full h-2.5 bg-zinc-800 rounded-full overflow-hidden">
-                <div id="metricMetaBar" class="h-full rounded-full bg-amber-400 transition-all duration-500" style="width: 100%;"></div>
-              </div>
-              <p class="text-[11px] text-zinc-400 mt-2">지방간 및 기초대사 밸런스 개선 지표입니다</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Last Drink Status Box -->
-        <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5">
-          <h3 class="text-sm font-bold text-white mb-3">음주 및 해독 요약</h3>
-          <div class="grid grid-cols-2 gap-3">
-            <div class="bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-3.5">
-              <p class="text-[11px] text-zinc-400">마지막 음주 이후</p>
-              <p id="reportSinceLastDrink" class="text-base font-bold text-white mt-1 tabular-nums">기록 없음</p>
-            </div>
-            <div class="bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-3.5">
-              <p class="text-[11px] text-zinc-400">총 누적 금주 기록</p>
-              <p id="reportTotalSoberLogs" class="text-base font-bold text-emerald-400 mt-1 tabular-nums">0일</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================== -->
-      <!-- TAB 3: 캘린더 (Calendar)                              -->
-      <!-- ===================================================== -->
-      <section id="tab-calendar" class="hidden space-y-4">
-        <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5">
-          <!-- Month Navigation -->
-          <div class="flex items-center justify-between mb-4">
-            <button id="btnPrevMonth" type="button" class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
-            <h2 id="calendarMonthTitle" class="text-base font-bold text-white tabular-nums">2026년 12월</h2>
-            <button id="btnNextMonth" type="button" class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
-          </div>
-
-          <!-- Monthly Summary Bar (금주 : OO일 / 음주 : OO일) -->
-          <div class="grid grid-cols-2 gap-2.5 mb-4">
-            <div class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-              <span id="calSummarySober" class="text-sm font-bold text-emerald-300 tabular-nums">금주 : 0일</span>
-            </div>
-            <div class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-amber-500/10 border border-amber-500/25">
-              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-              <span id="calSummaryDrink" class="text-sm font-bold text-amber-300 tabular-nums">음주 : 0일</span>
-            </div>
-          </div>
-
-          <!-- Day of Week Headers -->
-          <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-zinc-500 mb-2">
-            <div class="text-rose-400/80">일</div>
-            <div>월</div>
-            <div>화</div>
-            <div>수</div>
-            <div>목</div>
-            <div>금</div>
-            <div class="text-sky-400/80">토</div>
-          </div>
-
-          <!-- Calendar Grid -->
-          <div id="calendarGrid" class="grid grid-cols-7 gap-1.5">
-            <!-- Populated by JS -->
-          </div>
-
-          <!-- Legend -->
-          <div class="flex items-center justify-center gap-4 mt-5 pt-4 border-t border-zinc-800/70 text-[11px] text-zinc-400">
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>금주</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>음주</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-zinc-700 border border-zinc-500"></span>미정</span>
-          </div>
-        </div>
-
-        <p class="text-center text-[11px] text-zinc-500">날짜를 터치해 금주/음주 기록을 추가하거나 수정할 수 있습니다.</p>
-      </section>
-
-      <!-- ===================================================== -->
-      <!-- TAB 4: 설정 (Settings)                                -->
-      <!-- ===================================================== -->
-      <section id="tab-settings" class="hidden space-y-4">
-        <!-- Manual Start Date & Time -->
-        <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5">
-          <h2 class="text-sm font-bold text-white mb-1">기존 금주 기록 직접 적용</h2>
-          <p class="text-[11px] text-zinc-400 mb-3">금주를 시작한 정확한 날짜와 시간을 입력하세요.</p>
-
-          <input
-            id="inputStartDateTime"
-            type="datetime-local"
-            class="w-full px-4 py-3 rounded-2xl bg-zinc-950 border border-zinc-700 text-white text-sm focus:outline-none focus:border-emerald-500"
-          />
-
-          <button id="btnApplyStartDate" type="button" class="w-full mt-3 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white font-semibold text-sm transition">
-            시작 일시 적용하기
-          </button>
-        </div>
-
-        <!-- Backup & Restore -->
-        <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5 space-y-3">
-          <div>
-            <h2 class="text-sm font-bold text-white mb-1">데이터 백업 및 복구</h2>
-            <p class="text-[11px] text-zinc-400">기기 변경이나 브라우저 초기화 전에 JSON 파일로 보관하세요.</p>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <button id="btnExportJson" type="button" class="py-3 px-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700 active:scale-[0.98] text-zinc-100 font-semibold text-xs transition border border-zinc-700">
-              백업 내보내기 (JSON)
-            </button>
-            <label class="py-3 px-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700 active:scale-[0.98] text-zinc-100 font-semibold text-xs transition border border-zinc-700 text-center cursor-pointer">
-              백업 불러오기 (복구)
-              <input id="inputImportJson" type="file" accept=".json,application/json" class="hidden" />
-            </label>
-          </div>
-        </div>
-
-        <!-- Danger Zone: Reset -->
-        <div class="bg-zinc-900/80 border border-rose-900/40 rounded-3xl p-5">
-          <h2 class="text-sm font-bold text-rose-400 mb-1">전체 데이터 초기화</h2>
-          <p class="text-[11px] text-zinc-400 mb-3">모든 금주·음주 기록과 설정이 삭제되며 되돌릴 수 없습니다.</p>
-          <button id="btnOpenResetModal" type="button" class="w-full py-3 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 font-semibold text-sm transition">
-            데이터 초기화
-          </button>
-        </div>
-
-        <p class="text-center text-[11px] text-zinc-600 pt-2">리버 리셋 · 로컬 전용 저장소 (서버 전송 없음)</p>
-      </section>
-
-    </main>
-
-    <!-- Fixed Bottom Navigation Bar -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-zinc-950/90 backdrop-blur-lg border-t border-zinc-800/80 px-2 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-      <div class="grid grid-cols-4 gap-1">
-        <button type="button" data-tab="dashboard" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-400 transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-          </svg>
-          <span class="text-[10px] font-semibold mt-1">대시보드</span>
-        </button>
-
-        <button type="button" data-tab="report" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-500 hover:text-zinc-300 transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="20" x2="18" y2="10"></line>
-            <line x1="12" y1="20" x2="12" y2="4"></line>
-            <line x1="6" y1="20" x2="6" y2="14"></line>
-          </svg>
-          <span class="text-[10px] font-semibold mt-1">회복 리포트</span>
-        </button>
-
-        <button type="button" data-tab="calendar" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-500 hover:text-zinc-300 transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-          </svg>
-          <span class="text-[10px] font-semibold mt-1">캘린더</span>
-        </button>
-
-        <button type="button" data-tab="settings" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-500 hover:text-zinc-300 transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-          <span class="text-[10px] font-semibold mt-1">설정</span>
-        </button>
-      </div>
-    </nav>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- MODAL 1: 음주 기록 / 날짜 편집 모달                       -->
-  <!-- ========================================================= -->
-  <div id="drinkModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in">
-    <div class="w-full max-w-md bg-zinc-900 border-t sm:border border-zinc-800 rounded-t-3xl sm:rounded-3xl p-5 pb-8 sm:pb-5 animate-slide-up">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h3 id="drinkModalTitle" class="text-base font-bold text-white">음주 기록하기</h3>
-          <p id="drinkModalDateLabel" class="text-xs text-zinc-400 mt-0.5">2026-12-22</p>
-        </div>
-        <button type="button" data-close-modal="drinkModal" class="p-2 rounded-full bg-zinc-800 text-zinc-400 hover:text-white">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Date Picker (hidden or shown based on context) -->
-      <div class="mb-4">
-        <label class="block text-xs font-medium text-zinc-400 mb-1.5">날짜</label>
-        <input id="drinkModalDateInput" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-sm focus:outline-none focus:border-amber-500" />
-      </div>
-
-      <!-- Preset Drink Buttons -->
-      <label class="block text-xs font-medium text-zinc-400 mb-2">주종 및 음주량 선택</label>
-      <div class="grid grid-cols-2 gap-2.5 mb-4">
-        <button type="button" data-drink-pt="3.5" data-drink-label="맥주 1캔 (500cc)" class="drink-preset-btn py-3 px-3 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-amber-500/50 text-left transition">
-          <span class="block text-sm font-bold text-white">🍺 맥주 500cc</span>
-          <span class="block text-[11px] text-zinc-400 mt-0.5">해독 약 17시간</span>
-        </button>
-        <button type="button" data-drink-pt="7" data-drink-label="소주 1병" class="drink-preset-btn py-3 px-3 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-amber-500/50 text-left transition">
-          <span class="block text-sm font-bold text-white">🍶 소주 1병</span>
-          <span class="block text-[11px] text-zinc-400 mt-0.5">해독 약 34시간</span>
-        </button>
-        <button type="button" data-drink-pt="10.5" data-drink-label="소주 1.5병 / 소맥" class="drink-preset-btn py-3 px-3 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-amber-500/50 text-left transition">
-          <span class="block text-sm font-bold text-white">🍻 소주 1.5병·소맥</span>
-          <span class="block text-[11px] text-zinc-400 mt-0.5">해독 약 50시간</span>
-        </button>
-        <button type="button" data-drink-pt="14" data-drink-label="소주 2병 이상 (과음)" class="drink-preset-btn py-3 px-3 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-amber-500/50 text-left transition">
-          <span class="block text-sm font-bold text-white">🔥 소주 2병 이상</span>
-          <span class="block text-[11px] text-zinc-400 mt-0.5">해독 약 68시간</span>
-        </button>
-      </div>
-
-      <!-- Optional actions for selected calendar date -->
-      <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-zinc-800/80">
-        <button id="btnModalMarkSober" type="button" class="py-3 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 font-semibold text-sm transition">
-          이 날 금주로 표시
-        </button>
-        <button id="btnModalDeleteLog" type="button" class="py-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-semibold text-sm transition">
-          기록 지우기 (미정)
-        </button>
+      <div>
+        <h1 class="text-base font-bold leading-tight tracking-tight">리버 리셋</h1>
+        <p class="text-[11px] text-gray-400 leading-tight">Liver Reset</p>
       </div>
     </div>
-  </div>
+    <span id="headerStatusBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+      금주 유지 중
+    </span>
+  </header>
 
-  <!-- ========================================================= -->
-  <!-- MODAL 2: 어제 음주 체크 팝업 (중복 방지)                  -->
-  <!-- ========================================================= -->
-  <div id="yesterdayPopup" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-5 animate-fade-in">
-    <div class="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl p-6 text-center shadow-2xl">
-      <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center mx-auto mb-4 text-2xl">
-        🌅
+  <!-- 메인 콘텐츠 -->
+  <main class="flex-1 w-full max-w-md mx-auto px-4 pt-4 pb-28 space-y-4">
+
+    <!-- 1. 대시보드 탭 -->
+    <section id="tab-dashboard" class="tab-content active space-y-4">
+      <div class="card p-6 flex flex-col items-center text-center relative overflow-hidden">
+        <p id="dashStatusTitle" class="text-sm font-semibold text-emerald-400 mb-4">해독 완료 · 금주 유지 중</p>
+
+        <div class="relative w-52 h-52 flex items-center justify-center">
+          <svg class="w-full h-full" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="84" fill="none" stroke="#1f2933" stroke-width="14"></circle>
+            <circle id="detoxRing" class="progress-ring-circle" cx="100" cy="100" r="84" fill="none" stroke="#10b981" stroke-width="14" stroke-linecap="round"></circle>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="detoxPercentText" class="text-4xl font-extrabold tracking-tight tabular-nums">100%</span>
+            <span id="detoxSubLabel" class="text-xs text-gray-400 mt-1">연속 금주 중</span>
+          </div>
+        </div>
+
+        <p id="dashTimerText" class="text-sm text-gray-300 font-medium mt-4 tabular-nums">0일 0시간째 금주 유지 중</p>
+        <p id="dashLastDrinkText" class="text-[11px] text-gray-500 mt-1">최근 음주 기록 없음</p>
       </div>
-      <h3 class="text-lg font-bold text-white">어제 술을 마셨나요?</h3>
-      <p id="yesterdayPopupDate" class="text-xs text-zinc-400 mt-1 mb-6">2026-12-21 기록이 아직 없습니다.</p>
 
       <div class="grid grid-cols-2 gap-3">
-        <button id="btnYesterdaySober" type="button" class="py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
-          아니요, 금주했어요
-        </button>
-        <button id="btnYesterdayDrink" type="button" class="py-3.5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold text-sm transition">
-          네, 마셨어요
-        </button>
+        <div class="card p-4">
+          <p class="text-[11px] text-gray-400">신체 회복 지수</p>
+          <p id="dashOverallScore" class="text-2xl font-bold text-emerald-400 mt-1 tabular-nums">--%</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-[11px] text-gray-400">이번 달 금주 / 음주</p>
+          <p id="dashMonthSummary" class="text-base font-bold text-gray-100 mt-2 tabular-nums">금주 0일 / 음주 0일</p>
+        </div>
       </div>
-    </div>
-  </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL 3: 초기화 확인 모달 (no confirm/alert)              -->
-  <!-- ========================================================= -->
-  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-5 animate-fade-in">
-    <div class="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl p-6 text-center">
-      <h3 class="text-lg font-bold text-white">정말 초기화할까요?</h3>
-      <p class="text-xs text-zinc-400 mt-2 mb-6">저장된 모든 금주·음주 기록이 영구적으로 삭제됩니다.</p>
       <div class="grid grid-cols-2 gap-3">
-        <button type="button" data-close-modal="resetModal" class="py-3 rounded-2xl bg-zinc-800 text-zinc-200 font-semibold text-sm">
-          취소
+        <button id="btnRecordDrinkNow" class="py-3.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-semibold text-sm active:scale-[0.98] transition">
+          오늘 음주 기록
         </button>
-        <button id="btnConfirmReset" type="button" class="py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm">
-          초기화
+        <button id="btnRecordCleanToday" class="py-3.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-semibold text-sm active:scale-[0.98] transition">
+          오늘 금주 체크
         </button>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-zinc-800/95 border border-zinc-700 text-white text-xs font-semibold shadow-lg opacity-0 transition-opacity duration-200 whitespace-nowrap">
-    알림 메시지
+    <!-- 2. 회복 리포트 탭 -->
+    <section id="tab-report" class="tab-content space-y-3">
+      <div class="card p-5 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold">회복 리포트</h2>
+          <p class="text-xs text-gray-400 mt-0.5">신체 회복 지수 및 영역별 회복 현황</p>
+        </div>
+        <div class="text-right">
+          <p class="text-[10px] text-gray-400">신체 회복 지수</p>
+          <p id="reportOverallScore" class="text-2xl font-extrabold text-emerald-400 tabular-nums">--%</p>
+        </div>
+      </div>
+
+      <div class="card p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-base">🌙</span>
+            <span class="font-semibold text-sm">수면 · 컨디션</span>
+          </div>
+          <span id="scoreSleep" class="font-bold text-sm text-indigo-400 tabular-nums">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-[#1f2933] rounded-full overflow-hidden">
+          <div id="barSleep" class="bar-fill h-full bg-indigo-500 rounded-full" style="width: 0%"></div>
+        </div>
+        <p id="descSleep" class="text-[11px] text-gray-400 leading-relaxed"></p>
+      </div>
+
+      <div class="card p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-base">💗</span>
+            <span class="font-semibold text-sm">심혈관 부담 감소</span>
+          </div>
+          <span id="scoreCardio" class="font-bold text-sm text-rose-400 tabular-nums">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-[#1f2933] rounded-full overflow-hidden">
+          <div id="barCardio" class="bar-fill h-full bg-rose-500 rounded-full" style="width: 0%"></div>
+        </div>
+        <p id="descCardio" class="text-[11px] text-gray-400 leading-relaxed"></p>
+      </div>
+
+      <div class="card p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-base">⚡</span>
+            <span class="font-semibold text-sm">대사 · 체중 관리</span>
+          </div>
+          <span id="scoreMeta" class="font-bold text-sm text-amber-400 tabular-nums">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-[#1f2933] rounded-full overflow-hidden">
+          <div id="barMeta" class="bar-fill h-full bg-amber-400 rounded-full" style="width: 0%"></div>
+        </div>
+        <p id="descMeta" class="text-[11px] text-gray-400 leading-relaxed"></p>
+      </div>
+
+      <div class="card p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-base">🫀</span>
+            <span class="font-semibold text-sm">간 회복도</span>
+          </div>
+          <span id="scoreLiver" class="font-bold text-sm text-emerald-400 tabular-nums">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-[#1f2933] rounded-full overflow-hidden">
+          <div id="barLiver" class="bar-fill h-full bg-emerald-500 rounded-full" style="width: 0%"></div>
+        </div>
+        <p id="descLiver" class="text-[11px] text-gray-400 leading-relaxed"></p>
+      </div>
+    </section>
+
+    <!-- 3. 캘린더 탭 -->
+    <section id="tab-calendar" class="tab-content space-y-3">
+      <div class="card p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <button id="calPrev" class="w-9 h-9 rounded-lg bg-[#1c2530] hover:bg-[#253140] flex items-center justify-center text-gray-300">‹</button>
+          <h2 id="calTitle" class="text-base font-bold">2026년 12월</h2>
+          <button id="calNext" class="w-9 h-9 rounded-lg bg-[#1c2530] hover:bg-[#253140] flex items-center justify-center text-gray-300">›</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/25 py-2.5 px-3 text-center">
+            <span class="text-[11px] text-emerald-300/80 block">금주</span>
+            <span id="calCleanCount" class="text-lg font-bold text-emerald-400 tabular-nums">0일</span>
+          </div>
+          <div class="rounded-xl bg-amber-500/10 border border-amber-500/25 py-2.5 px-3 text-center">
+            <span class="text-[11px] text-amber-300/80 block">음주</span>
+            <span id="calDrinkCount" class="text-lg font-bold text-amber-400 tabular-nums">0일</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-7 text-center text-[11px] text-gray-400 font-medium">
+          <span class="text-rose-400">일</span>
+          <span>월</span><span>화</span><span>수</span><span>목</span><span>금</span>
+          <span class="text-sky-400">토</span>
+        </div>
+
+        <div id="calGrid" class="grid grid-cols-7 gap-1.5"></div>
+
+        <div class="flex items-center justify-center gap-4 pt-2 border-t border-[#1f2933] text-[11px] text-gray-400">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>금주</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>음주</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gray-600"></span>미정</span>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-center text-gray-500">날짜를 누르면 금주 / 음주 / 미정 상태를 직접 변경할 수 있습니다.</p>
+    </section>
+
+    <!-- 4. 설정 탭 -->
+    <section id="tab-settings" class="tab-content space-y-3">
+      <div class="card p-4 space-y-3">
+        <h3 class="font-bold text-sm">기존 금주 / 최근 음주 일시 직접 설정</h3>
+        <p class="text-xs text-gray-400">날짜와 시간을 지정해 마지막 음주(해독 시작) 시점을 조정합니다.</p>
+        <input id="manualDateTime" type="datetime-local" class="w-full bg-[#0b0f14] border border-[#2a3644] rounded-xl px-3 py-2.5 text-sm text-gray-100" />
+        <button id="btnApplyManualTime" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition">
+          이 시점 기준으로 적용
+        </button>
+      </div>
+
+      <div class="card p-4 space-y-3">
+        <h3 class="font-bold text-sm">데이터 백업 및 복구</h3>
+        <p class="text-xs text-gray-400">기기를 바꾸거나 주소를 옮길 때 JSON 파일로 기록을 안전하게 보관하세요.</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btnExportJson" class="py-2.5 rounded-xl bg-[#1c2530] hover:bg-[#253140] border border-[#2d3b4b] text-sm font-semibold">
+            백업 내보내기
+          </button>
+          <label class="py-2.5 rounded-xl bg-[#1c2530] hover:bg-[#253140] border border-[#2d3b4b] text-sm font-semibold text-center cursor-pointer">
+            백업 불러오기
+            <input id="inputImportJson" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card p-4 space-y-2.5">
+        <h3 class="font-bold text-sm text-rose-400">전체 데이터 초기화</h3>
+        <p class="text-xs text-gray-400">저장된 모든 음주/금주 기록을 삭제합니다.</p>
+        <button id="btnResetAll" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-semibold text-sm">
+          기록 전체 삭제
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 내비게이션 -->
+  <nav class="fixed bottom-0 inset-x-0 bg-[#0b0f14]/95 backdrop-blur border-t border-[#1f2933] pb-safe z-30">
+    <div class="max-w-md mx-auto grid grid-cols-4 h-16">
+      <button class="nav-btn active flex flex-col items-center justify-center gap-1 text-gray-400" data-tab="dashboard">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+        <span class="text-[11px] font-medium">대시보드</span>
+      </button>
+      <button class="nav-btn flex flex-col items-center justify-center gap-1 text-gray-400" data-tab="report">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19V5m6 14V9m6 10v-6m4 6H2"/></svg>
+        <span class="text-[11px] font-medium">회복 리포트</span>
+      </button>
+      <button class="nav-btn flex flex-col items-center justify-center gap-1 text-gray-400" data-tab="calendar">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18"/></svg>
+        <span class="text-[11px] font-medium">캘린더</span>
+      </button>
+      <button class="nav-btn flex flex-col items-center justify-center gap-1 text-gray-400" data-tab="settings">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span class="text-[11px] font-medium">설정</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 어제 음주 여부 확인 팝업 -->
+  <div id="yesterdayModal" class="fixed inset-0 z-50 bg-black/75 hidden items-center justify-center p-4">
+    <div class="card w-full max-w-xs p-5 space-y-4 text-center">
+      <h3 class="text-base font-bold">어제 기록이 비어 있어요</h3>
+      <p id="yesterdayModalDate" class="text-xs text-gray-400">어제 술을 드셨나요?</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="modalYesterdayClean" class="py-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-sm">금주했어요</button>
+        <button id="modalYesterdayDrink" class="py-2.5 rounded-xl bg-amber-600 text-white font-semibold text-sm">마셨어요</button>
+      </div>
+      <button id="modalYesterdaySkip" class="text-xs text-gray-500 underline">나중에 기록</button>
+    </div>
   </div>
 
   <script>
-    /**
-     * 리버 리셋 (Liver Reset) - Local Storage Persistence
-     * Existing STORAGE_KEY preserved for seamless updates.
-     */
     const STORAGE_KEY = 'liver_reset_v1';
-    const GAUGE_CIRCUMFERENCE = 2 * Math.PI * 94; // 590.62
+    const DETOX_HOURS = 24;
+    const MS_PER_HOUR = 3600000;
+    const MS_PER_DAY = 86400000;
 
-    // Default application state
-    function createDefaultState() {
-      return {
-        startTime: Date.now(), // Sobriety / tracking start timestamp
-        longScore: 100,        // 신체 회복 지수 (0 ~ 100)
-        detoxEndTime: 0,       // Timestamp when current alcohol detox finishes
-        lastDrinkTime: 0,      // Timestamp of the most recent drinking event
-        logs: {}               // Map of 'YYYY-MM-DD' -> { type: 'sober' | 'drink', pt?: number, label?: string, timestamp?: number }
-      };
-    }
-
-    let state = loadState();
-    let activeTab = 'dashboard';
-    let calViewYear = new Date().getFullYear();
-    let calViewMonth = new Date().getMonth(); // 0-11
-
-    // Load safely from localStorage
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createDefaultState();
-        const parsed = JSON.parse(raw);
-        return {
-          ...createDefaultState(),
-          ...parsed,
-          logs: parsed.logs && typeof parsed.logs === 'object' ? parsed.logs : {}
-        };
-      } catch (e) {
-        return createDefaultState();
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        showToast('저장 공간 오류로 기록을 저장하지 못했습니다.');
-      }
-    }
-
-    // Date Helpers
-    function formatDateKey(date) {
+    function toDateStr(date) {
       const y = date.getFullYear();
       const m = String(date.getMonth() + 1).padStart(2, '0');
       const d = String(date.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
     }
 
-    function getTodayKey() {
-      return formatDateKey(new Date());
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!parsed.logs) parsed.logs = {};
+          return parsed;
+        }
+      } catch (e) {}
+      return {
+        startDate: toDateStr(new Date()),
+        lastDrinkTimestamp: null,
+        logs: {},
+        lastPromptDismissed: null
+      };
     }
 
-    function getYesterdayKey() {
-      const d = new Date();
-      d.setDate(d.getDate() - 1);
-      return formatDateKey(d);
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function toDateTimeLocalValue(timestamp) {
-      const d = new Date(timestamp);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      const hh = String(d.getHours()).padStart(2, '0');
-      const mm = String(d.getMinutes()).padStart(2, '0');
-      return `${y}-${m}-${day}T${hh}:${mm}`;
+    let state = loadState();
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+
+    // 캘린더 과거 전체 로그를 훑어서 의학적 3대 장기 지표를 처음부터 정확히 재계산
+    function recalculateMetricsFromLogs() {
+      const todayStr = toDateStr(new Date());
+      const logDates = Object.keys(state.logs).sort();
+      let startStr = state.startDate || todayStr;
+      if (logDates.length > 0 && logDates[0] < startStr) {
+        startStr = logDates[0];
+      }
+
+      // 기본 건강 상태(100%)에서 과거 날짜들을 순서대로 시뮬레이션
+      let cardio = 100;
+      let meta = 100;
+      let liver = 100;
+
+      const cursor = new Date(startStr + 'T00:00:00');
+      const today = new Date(todayStr + 'T00:00:00');
+
+      while (cursor <= today) {
+        const ds = toDateStr(cursor);
+        const val = state.logs[ds];
+
+        if (val === 'drink') {
+          cardio = Math.max(0, cardio - 15); // 혈압·심박 부담 -15%
+          meta = Math.max(0, meta - 10);     // 지방 연소·대사 지연 -10%
+          liver = Math.max(0, liver - 7);    // 간세포 피로 -7%
+        } else if (ds < todayStr || val === 'clean') {
+          cardio = Math.min(100, cardio + (100 / 14));
+          meta = Math.min(100, meta + (100 / 30));
+          liver = Math.min(100, liver + (100 / 60));
+        }
+        cursor.setDate(cursor.getDate() + 1);
+      }
+
+      return { cardio, meta, liver };
     }
 
-    // Toast Notification Helper
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('opacity-0');
-      el.classList.add('opacity-100');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.remove('opacity-100');
-        el.classList.add('opacity-0');
-      }, 2200);
+    function calculateMedicalMetrics() {
+      const now = Date.now();
+      const refTime = state.lastDrinkTimestamp || (state.startDate ? new Date(state.startDate + 'T00:00:00').getTime() : now);
+      const elapsedMs = Math.max(0, now - refTime);
+      const daysSince = elapsedMs / MS_PER_DAY;
+      const hoursSince = elapsedMs / MS_PER_HOUR;
+
+      // 수면·컨디션: 음주 직후 0% -> 24시간(1일) 후부터 상승 -> 7일차 100%
+      let sleep = 0;
+      if (daysSince >= 1) {
+        sleep = Math.min(100, ((daysSince - 1) / 6) * 100);
+      }
+
+      // 장기 3대 지표: 과거 로그 전체 기반 실시간 재계산
+      const { cardio, meta, liver } = recalculateMetricsFromLogs();
+      const overall = (sleep + cardio + meta + liver) / 4;
+
+      // 알코올 분해 해독 진행률 (24시간 기준)
+      const detoxPct = state.lastDrinkTimestamp
+        ? Math.min(100, (hoursSince / DETOX_HOURS) * 100)
+        : 100;
+
+      return { overall, sleep, cardio, meta, liver, detoxPct, daysSince, hoursSince };
     }
 
-    // Compute Detox Hours from drink points (7 pt ~= 소주 1병 ~= 34 hours)
-    function calcDetoxHours(pt) {
-      return Math.round((pt / 7) * 34);
+    function getMedicalComment(type, score, days) {
+      if (type === 'sleep') {
+        if (days < 1) return '알코올 대사 및 탈수로 렘(REM) 수면이 일시 억제된 상태입니다.';
+        if (score >= 100) return '렘(REM) 수면과 피로 회복 사이클이 완전히 정상화되었습니다.';
+        return `금주 ${Math.floor(days) + 1}일차 · 7일차에 수면의 질이 100% 복구됩니다.`;
+      }
+      if (type === 'cardio') {
+        if (score >= 95) return '안정 시 심박수와 혈관 탄력성이 최상의 균형을 유지 중입니다.';
+        if (score >= 70) return '교감신경 흥분이 가라앉고 혈압이 안정기에 진입했습니다.';
+        return '일시적 혈압·심박 부담이 해소되는 단계입니다. (완전 회복 약 14일 주기)';
+      }
+      if (type === 'meta') {
+        if (score >= 95) return '지방 연소 효율과 인슐린 민감도가 정상 궤도에 올랐습니다.';
+        if (score >= 70) return '알코올 분해에 밀렸던 기초대사와 체지방 연소가 활발합니다.';
+        return '단기 음주로 지연된 지방 대사를 회복하는 중입니다. (완전 회복 약 30일 주기)';
+      }
+      if (type === 'liver') {
+        if (score >= 95) return '간 효소 수치와 간세포 컨디션이 매우 안정적인 상태입니다.';
+        if (score >= 70) return '누적된 해독 피로가 걷히고 간세포 재생이 순조롭습니다.';
+        return '일시적 해독 과부하가 완화되고 있습니다. (완전 회복 약 60일 주기)';
+      }
+      return '';
     }
 
-    // Compute Sleep & Condition % (0% for first 24h, step-by-step recovery to 100% at day 7 / 168h)
-    function calcSleepConditionPercent() {
-      if (!state.lastDrinkTime || state.lastDrinkTime <= 0) return 100;
-      const elapsedHours = (Date.now() - state.lastDrinkTime) / (1000 * 60 * 60);
-      if (elapsedHours <= 24) return 0; // 음주 직후 ~ 24시간: 0%
-      if (elapsedHours >= 168) return 100; // 7일차(168시간): 100%
-      // Linearly recover from 24h (0%) to 168h (100%) over 144h (6 days)
-      const ratio = (elapsedHours - 24) / (168 - 24);
-      return Math.min(100, Math.max(0, Math.round(ratio * 100)));
-    }
-
-    // Recompute current effective 신체 회복 지수 (longScore) cleanly
-    function getEffectiveLongScore() {
-      // Base score clamped 0~100
-      return Math.min(100, Math.max(0, Math.round(state.longScore * 10) / 10));
-    }
-
-    // Compute continuous sobriety duration in { days, hours }
-    function getContinuousSoberDuration() {
-      const refTime = Math.max(state.startTime || 0, state.lastDrinkTime || 0);
-      const diffMs = Math.max(0, Date.now() - refTime);
-      const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
-      const days = Math.floor(totalHours / 24);
-      const hours = totalHours % 24;
-      return { days, hours };
-    }
-
-    // Compute monthly sober/drink counts for a given year & month
     function getMonthCounts(year, month) {
+      const todayStr = toDateStr(new Date());
       const daysInMonth = new Date(year, month + 1, 0).getDate();
-      let sober = 0;
+      let clean = 0;
       let drink = 0;
       for (let d = 1; d <= daysInMonth; d++) {
-        const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const log = state.logs[key];
-        if (!log) continue;
-        if (log.type === 'sober') sober++;
-        else if (log.type === 'drink') drink++;
+        const ds = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        if (ds > todayStr) continue;
+        const val = state.logs[ds];
+        if (val === 'drink') drink++;
+        else if (val === 'clean') clean++;
+        else if (ds < todayStr) clean++;
       }
-      return { sober, drink };
-    }
-
-    // Record a drinking event
-    function recordDrink(dateKey, pt, label) {
-      const todayKey = getTodayKey();
-      const isToday = dateKey === todayKey;
-
-      // Determine timestamp for the drink event
-      let drinkTs;
-      if (isToday) {
-        drinkTs = Date.now();
-      } else {
-        drinkTs = new Date(`${dateKey}T21:00:00`).getTime();
-      }
-
-      // Check liver overload (drinking again while still detoxing -> 1.5x damage)
-      const isOverload = state.detoxEndTime > Date.now();
-      const baseDamage = (pt / 7) * 5.6; // ~5.6% per soju bottle
-      const finalDamage = isOverload ? baseDamage * 1.5 : baseDamage;
-
-      // Update detox window if this drink is the latest
-      const detoxHours = calcDetoxHours(pt);
-      const newDetoxEnd = drinkTs + detoxHours * 60 * 60 * 1000;
-      if (newDetoxEnd > state.detoxEndTime) {
-        state.detoxEndTime = newDetoxEnd;
-      }
-
-      if (!state.lastDrinkTime || drinkTs >= state.lastDrinkTime) {
-        state.lastDrinkTime = drinkTs;
-      }
-
-      state.longScore = Math.max(0, state.longScore - finalDamage);
-
-      state.logs[dateKey] = {
-        type: 'drink',
-        pt,
-        label,
-        timestamp: drinkTs
-      };
-
-      saveState();
-      renderAll();
-      showToast(isOverload ? `음주 기록 완료 (과부하 -${finalDamage.toFixed(1)}%)` : '음주 기록이 저장되었습니다.');
-    }
-
-    // Mark a date as 금주 (sober)
-    function markSober(dateKey) {
-      state.logs[dateKey] = {
-        type: 'sober',
-        timestamp: Date.now()
-      };
-      // Small positive recovery boost on explicit sober check if below 100
-      state.longScore = Math.min(100, state.longScore + 6);
-      saveState();
-      renderAll();
-      showToast(`${dateKey} 금주 기록이 저장되었습니다.`);
-    }
-
-    // Delete a log for a date (returns it to 미정)
-    function deleteLog(dateKey) {
-      if (state.logs[dateKey]) {
-        delete state.logs[dateKey];
-        // Re-sync lastDrinkTime to latest remaining drink log
-        let maxDrinkTs = 0;
-        let maxDetoxEnd = 0;
-        Object.values(state.logs).forEach(log => {
-          if (log.type === 'drink') {
-            const ts = log.timestamp || 0;
-            if (ts > maxDrinkTs) maxDrinkTs = ts;
-            const end = ts + calcDetoxHours(log.pt || 7) * 60 * 60 * 1000;
-            if (end > maxDetoxEnd) maxDetoxEnd = end;
-          }
-        });
-        state.lastDrinkTime = maxDrinkTs;
-        state.detoxEndTime = maxDetoxEnd;
-        saveState();
-        renderAll();
-        showToast('기록이 삭제되었습니다.');
-      }
-    }
-
-    // =========================================================
-    // RENDER FUNCTIONS
-    // =========================================================
-    function renderDashboard() {
-      const now = Date.now();
-      const remainingMs = Math.max(0, state.detoxEndTime - now);
-      const isDetoxing = remainingMs > 0;
-
-      const headerIconWrap = document.getElementById('headerIconWrap');
-      const headerIcon = document.getElementById('headerIcon');
-      const headerStatusBadge = document.getElementById('headerStatusBadge');
-      const gaugeGlow = document.getElementById('gaugeGlow');
-      const mainStatusBadge = document.getElementById('mainStatusBadge');
-      const mainStatusDot = document.getElementById('mainStatusDot');
-      const mainStatusText = document.getElementById('mainStatusText');
-      const gaugeProgressRing = document.getElementById('gaugeProgressRing');
-      const gaugePercentText = document.getElementById('gaugePercentText');
-      const gaugeLabelText = document.getElementById('gaugeLabelText');
-      const gaugeTimerText = document.getElementById('gaugeTimerText');
-
-      if (isDetoxing) {
-        // Amber / Orange warning scheme while detoxing
-        const totalDetoxMs = Math.max(remainingMs, (state.detoxEndTime - state.lastDrinkTime) || 1);
-        const progress = Math.min(99, Math.max(1, Math.round(((totalDetoxMs - remainingMs) / totalDetoxMs) * 100)));
-        const remHours = Math.floor(remainingMs / (1000 * 60 * 60));
-        const remMins = Math.floor((remainingMs % (1000 * 60 * 60)) / (1000 * 60));
-
-        headerIconWrap.className = 'w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center transition-colors duration-300';
-        headerIcon.className = 'w-5 h-5 text-amber-400 transition-colors duration-300';
-        headerStatusBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 transition-colors duration-300';
-        headerStatusBadge.textContent = '해독 중';
-
-        gaugeGlow.className = 'absolute -top-16 w-56 h-56 rounded-full bg-amber-500/10 blur-3xl pointer-events-none transition-colors duration-500';
-        mainStatusBadge.className = 'relative z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 mb-5 transition-colors duration-300';
-        mainStatusDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
-        mainStatusText.textContent = '알콜 분해 해독 중';
-
-        gaugeProgressRing.setAttribute('stroke', '#f59e0b');
-        gaugeProgressRing.style.strokeDashoffset = GAUGE_CIRCUMFERENCE * (1 - progress / 100);
-
-        gaugePercentText.textContent = `${progress}%`;
-        gaugeLabelText.textContent = '해독 진행 중';
-        gaugeLabelText.className = 'text-xs font-medium text-amber-400 mt-1';
-        gaugeTimerText.textContent = `해독 진행 중 · 남은 시간 ${remHours}시간 ${remMins}분`;
-      } else {
-        // Emerald / Green scheme when detox is complete (100%)
-        const { days, hours } = getContinuousSoberDuration();
-
-        headerIconWrap.className = 'w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center transition-colors duration-300';
-        headerIcon.className = 'w-5 h-5 text-emerald-400 transition-colors duration-300';
-        headerStatusBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 transition-colors duration-300';
-        headerStatusBadge.textContent = '금주 유지 중';
-
-        gaugeGlow.className = 'absolute -top-16 w-56 h-56 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none transition-colors duration-500';
-        mainStatusBadge.className = 'relative z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-5 transition-colors duration-300';
-        mainStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        mainStatusText.textContent = '해독 완료 · 금주 유지 중';
-
-        gaugeProgressRing.setAttribute('stroke', '#10b981');
-        gaugeProgressRing.style.strokeDashoffset = 0;
-
-        gaugePercentText.textContent = '100%';
-        gaugeLabelText.textContent = '해독 완료';
-        gaugeLabelText.className = 'text-xs font-medium text-emerald-400 mt-1';
-        gaugeTimerText.textContent = `연속 금주 ${days}일 ${hours}시간`;
-      }
-
-      // Today sober button state
-      const todayKey = getTodayKey();
-      const todayLog = state.logs[todayKey];
-      const btnTodaySoberText = document.getElementById('btnTodaySoberText');
-      if (todayLog && todayLog.type === 'sober') {
-        btnTodaySoberText.textContent = '오늘 금주 완료';
-      } else {
-        btnTodaySoberText.textContent = '오늘 금주 체크';
-      }
-
-      // 신체 회복 지수 card
-      const score = getEffectiveLongScore();
-      document.getElementById('dashLongScore').textContent = score.toFixed(0);
-      document.getElementById('dashLongScoreBar').style.width = `${score}%`;
-
-      // Stats row
-      const { days } = getContinuousSoberDuration();
-      const nowDate = new Date();
-      const { sober, drink } = getMonthCounts(nowDate.getFullYear(), nowDate.getMonth());
-      document.getElementById('dashStreakDays').textContent = `${days}일`;
-      document.getElementById('dashMonthSober').textContent = `${sober}일`;
-      document.getElementById('dashMonthDrink').textContent = `${drink}일`;
-
-      // Recent logs list (up to 4 latest)
-      const listEl = document.getElementById('recentLogsList');
-      const sortedKeys = Object.keys(state.logs).sort((a, b) => b.localeCompare(a)).slice(0, 4);
-      if (sortedKeys.length === 0) {
-        listEl.innerHTML = `<p class="text-xs text-zinc-500 text-center py-4">아직 기록된 날짜가 없습니다.</p>`;
-      } else {
-        listEl.innerHTML = sortedKeys.map(key => {
-          const log = state.logs[key];
-          if (log.type === 'sober') {
-            return `
-              <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-zinc-950/70 border border-zinc-800/80">
-                <span class="text-xs font-medium text-zinc-300 tabular-nums">${key}</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">금주</span>
-              </div>
-            `;
-          }
-          return `
-            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-zinc-950/70 border border-zinc-800/80">
-              <div>
-                <span class="text-xs font-medium text-zinc-300 tabular-nums">${key}</span>
-                <span class="block text-[11px] text-zinc-500">${log.label || '음주 기록'}</span>
-              </div>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/25">음주</span>
-            </div>
-          `;
-        }).join('');
-      }
-    }
-
-    function renderReport() {
-      const score = getEffectiveLongScore();
-      const sleepPct = calcSleepConditionPercent();
-
-      document.getElementById('reportLongScore').textContent = `${score.toFixed(1)}%`;
-
-      // 1. 수면 · 컨디션 (0% -> 100% over 7 days)
-      document.getElementById('metricSleepVal').textContent = `${sleepPct}%`;
-      document.getElementById('metricSleepBar').style.width = `${sleepPct}%`;
-      const sleepDesc = document.getElementById('metricSleepDesc');
-      if (state.lastDrinkTime > 0) {
-        const hrs = (Date.now() - state.lastDrinkTime) / (1000 * 60 * 60);
-        if (hrs <= 24) {
-          sleepDesc.textContent = '음주 후 24시간 이내 · 수면 및 컨디션 회복 바닥 구간(0%)';
-        } else if (hrs < 168) {
-          const dayNum = Math.floor(hrs / 24) + 1;
-          sleepDesc.textContent = `금주 ${dayNum}일차 진행 중 · 7일차에 100% 완전 회복됩니다`;
-        } else {
-          sleepDesc.textContent = '7일 이상 금주 유지 · 수면 리듬 및 컨디션이 100% 회복되었습니다';
-        }
-      } else {
-        sleepDesc.textContent = '최적의 수면 리듬과 컨디션이 유지되고 있습니다';
-      }
-
-      // 2, 3, 4. All linked directly to 신체 회복 지수 (can all reach 100%)
-      document.getElementById('metricLiverVal').textContent = `${score.toFixed(0)}%`;
-      document.getElementById('metricLiverBar').style.width = `${score}%`;
-
-      document.getElementById('metricCardioVal').textContent = `${score.toFixed(0)}%`;
-      document.getElementById('metricCardioBar').style.width = `${score}%`;
-
-      document.getElementById('metricMetaVal').textContent = `${score.toFixed(0)}%`;
-      document.getElementById('metricMetaBar').style.width = `${score}%`;
-
-      // Summary info
-      const sinceEl = document.getElementById('reportSinceLastDrink');
-      if (!state.lastDrinkTime) {
-        sinceEl.textContent = '기록 없음';
-      } else {
-        const totalHrs = Math.floor(Math.max(0, Date.now() - state.lastDrinkTime) / (1000 * 60 * 60));
-        const d = Math.floor(totalHrs / 24);
-        const h = totalHrs % 24;
-        sinceEl.textContent = `${d}일 ${h}시간`;
-      }
-
-      const totalSober = Object.values(state.logs).filter(l => l.type === 'sober').length;
-      document.getElementById('reportTotalSoberLogs').textContent = `${totalSober}일`;
-    }
-
-    function renderCalendar() {
-      document.getElementById('calendarMonthTitle').textContent = `${calViewYear}년 ${calViewMonth + 1}월`;
-
-      // Monthly Summary Bar
-      const { sober, drink } = getMonthCounts(calViewYear, calViewMonth);
-      document.getElementById('calSummarySober').textContent = `금주 : ${sober}일`;
-      document.getElementById('calSummaryDrink').textContent = `음주 : ${drink}일`;
-
-      const grid = document.getElementById('calendarGrid');
-      const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
-      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
-      const todayKey = getTodayKey();
-
-      let cells = '';
-      // Empty padding before 1st of month
-      for (let i = 0; i < firstDay; i++) {
-        cells += `<div class="h-11"></div>`;
-      }
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const key = `${calViewYear}-${String(calViewMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const log = state.logs[key];
-        const isToday = key === todayKey;
-
-        // Default: undetermined neutral gray (never auto-mark today or future as 금주)
-        let cellStyle = 'bg-zinc-950/70 border-zinc-800/70 text-zinc-400';
-        let dot = '';
-
-        if (log && log.type === 'sober') {
-          cellStyle = 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200 font-bold';
-          dot = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-0.5"></span>`;
-        } else if (log && log.type === 'drink') {
-          cellStyle = 'bg-amber-500/15 border-amber-500/40 text-amber-200 font-bold';
-          dot = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-0.5"></span>`;
-        }
-
-        const todayRing = isToday ? 'ring-2 ring-white/40' : '';
-
-        cells += `
-          <button
-            type="button"
-            data-cal-date="${key}"
-            class="h-11 rounded-xl border ${cellStyle} ${todayRing} flex flex-col items-center justify-center text-xs tabular-nums active:scale-95 transition"
-          >
-            <span>${d}</span>
-            ${dot}
-          </button>
-        `;
-      }
-
-      grid.innerHTML = cells;
-
-      // Bind click events to calendar day buttons
-      grid.querySelectorAll('[data-cal-date]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          openDrinkModal(btn.getAttribute('data-cal-date'));
-        });
-      });
-    }
-
-    function renderSettings() {
-      const input = document.getElementById('inputStartDateTime');
-      input.value = toDateTimeLocalValue(state.startTime || Date.now());
+      return { clean, drink };
     }
 
     function renderAll() {
-      renderDashboard();
-      renderReport();
+      const m = calculateMedicalMetrics();
+
+      const ring = document.getElementById('detoxRing');
+      const radius = 84;
+      const circumference = 2 * Math.PI * radius;
+      ring.style.strokeDasharray = circumference;
+      ring.style.strokeDashoffset = circumference * (1 - m.detoxPct / 100);
+
+      const isDetoxDone = m.detoxPct >= 100;
+      const headerBadge = document.getElementById('headerStatusBadge');
+      const dashTitle = document.getElementById('dashStatusTitle');
+      const dashSub = document.getElementById('detoxSubLabel');
+      const dashTimer = document.getElementById('dashTimerText');
+      const iconBg = document.getElementById('headerIconBg');
+
+      if (isDetoxDone) {
+        ring.setAttribute('stroke', '#10b981');
+        headerBadge.textContent = '금주 유지 중';
+        headerBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+        iconBg.className = 'w-9 h-9 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400';
+        dashTitle.textContent = '해독 완료 · 금주 유지 중';
+        dashTitle.className = 'text-sm font-semibold text-emerald-400 mb-4';
+        dashSub.textContent = '해독 완료';
+        const d = Math.floor(m.daysSince);
+        const h = Math.floor(m.hoursSince % 24);
+        dashTimer.textContent = `연속 금주 ${d}일 ${h}시간`;
+      } else {
+        ring.setAttribute('stroke', '#f59e0b');
+        headerBadge.textContent = '알콜 분해 해독 중';
+        headerBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30';
+        iconBg.className = 'w-9 h-9 rounded-full bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400';
+        dashTitle.textContent = '알콜 분해 해독 중';
+        dashTitle.className = 'text-sm font-semibold text-amber-400 mb-4';
+        dashSub.textContent = '해독 진행 중';
+        const remainH = Math.max(0, DETOX_HOURS - m.hoursSince);
+        const rh = Math.floor(remainH);
+        const rm = Math.floor((remainH - rh) * 60);
+        dashTimer.textContent = `해독 진행 중 · 남은 시간 ${rh}시간 ${rm}분`;
+      }
+
+      document.getElementById('detoxPercentText').textContent = `${Math.floor(m.detoxPct)}%`;
+      document.getElementById('dashLastDrinkText').textContent = state.lastDrinkTimestamp
+        ? `최근 음주: ${new Date(state.lastDrinkTimestamp).toLocaleString('ko-KR')}`
+        : '최근 음주 기록 없음';
+
+      const overallText = `${m.overall.toFixed(1)}%`;
+      document.getElementById('dashOverallScore').textContent = overallText;
+      document.getElementById('reportOverallScore').textContent = overallText;
+
+      const now = new Date();
+      const mc = getMonthCounts(now.getFullYear(), now.getMonth());
+      document.getElementById('dashMonthSummary').textContent = `금주 ${mc.clean}일 / 음주 ${mc.drink}일`;
+
+      document.getElementById('scoreSleep').textContent = `${Math.round(m.sleep)}%`;
+      document.getElementById('barSleep').style.width = `${m.sleep}%`;
+      document.getElementById('descSleep').textContent = getMedicalComment('sleep', m.sleep, m.daysSince);
+
+      document.getElementById('scoreCardio').textContent = `${Math.round(m.cardio)}%`;
+      document.getElementById('barCardio').style.width = `${m.cardio}%`;
+      document.getElementById('descCardio').textContent = getMedicalComment('cardio', m.cardio, m.daysSince);
+
+      document.getElementById('scoreMeta').textContent = `${Math.round(m.meta)}%`;
+      document.getElementById('barMeta').style.width = `${m.meta}%`;
+      document.getElementById('descMeta').textContent = getMedicalComment('meta', m.meta, m.daysSince);
+
+      document.getElementById('scoreLiver').textContent = `${Math.round(m.liver)}%`;
+      document.getElementById('barLiver').style.width = `${m.liver}%`;
+      document.getElementById('descLiver').textContent = getMedicalComment('liver', m.liver, m.daysSince);
+
       renderCalendar();
-      renderSettings();
     }
 
-    // Tab Navigation
-    function switchTab(tabName) {
-      activeTab = tabName;
-      ['dashboard', 'report', 'calendar', 'settings'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
-      });
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const isActive = btn.getAttribute('data-tab') === tabName;
-        btn.classList.toggle('text-emerald-400', isActive);
-        btn.classList.toggle('text-zinc-500', !isActive);
-      });
-      renderAll();
-    }
+    function renderCalendar() {
+      const todayStr = toDateStr(new Date());
+      document.getElementById('calTitle').textContent = `${calYear}년 ${calMonth + 1}월`;
 
-    // Modals
-    function openDrinkModal(dateKey) {
-      const targetDate = dateKey || getTodayKey();
-      document.getElementById('drinkModalDateInput').value = targetDate;
-      document.getElementById('drinkModalDateLabel').textContent = targetDate;
-      document.getElementById('drinkModal').classList.remove('hidden');
-    }
+      const counts = getMonthCounts(calYear, calMonth);
+      document.getElementById('calCleanCount').textContent = `${counts.clean}일`;
+      document.getElementById('calDrinkCount').textContent = `${counts.drink}일`;
 
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
-    }
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const grid = document.getElementById('calGrid');
+      grid.innerHTML = '';
 
-    // Check yesterday's record (Duplicate prevention: ONLY prompt if completely missing)
-    function checkYesterdayPopup() {
-      const yesterdayKey = getYesterdayKey();
-      if (!state.logs[yesterdayKey]) {
-        document.getElementById('yesterdayPopupDate').textContent = `${yesterdayKey} 기록이 아직 없습니다.`;
-        document.getElementById('yesterdayPopup').classList.remove('hidden');
+      for (let i = 0; i < firstDay; i++) {
+        grid.innerHTML += '<div></div>';
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const val = state.logs[ds];
+        let cls = 'bg-[#1a222b] text-gray-500 border-[#26313d]';
+        let label = '미정';
+
+        if (val === 'drink') {
+          cls = 'bg-amber-500/20 text-amber-300 border-amber-500/50 font-bold';
+          label = '음주';
+        } else if (val === 'clean' || (!val && ds < todayStr)) {
+          cls = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 font-semibold';
+          label = '금주';
+        } else if (ds === todayStr) {
+          cls = 'bg-[#1a222b] text-gray-200 border-gray-500 font-semibold';
+          label = '미정';
+        }
+
+        const btn = document.createElement('button');
+        btn.className = `aspect-square rounded-xl border flex flex-col items-center justify-center text-xs ${cls}`;
+        btn.innerHTML = `<span>${d}</span><span class="text-[9px] opacity-80">${ds <= todayStr ? label : ''}</span>`;
+        btn.onclick = () => {
+          if (ds > todayStr) return;
+          const cur = state.logs[ds];
+          if (!cur) state.logs[ds] = 'clean';
+          else if (cur === 'clean') {
+            state.logs[ds] = 'drink';
+            const dt = new Date(ds + 'T21:00:00').getTime();
+            if (!state.lastDrinkTimestamp || dt >= state.lastDrinkTimestamp) {
+              state.lastDrinkTimestamp = dt;
+            }
+          } else {
+            delete state.logs[ds];
+          }
+          saveState();
+          renderAll();
+        };
+        grid.appendChild(btn);
       }
     }
 
-    // =========================================================
-    // EVENT BINDINGS
-    // =========================================================
+    function checkYesterdayPrompt() {
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      const yStr = toDateStr(yesterday);
+      const todayStr = toDateStr(new Date());
+
+      if (state.logs[yStr] || state.lastPromptDismissed === todayStr) return;
+
+      document.getElementById('yesterdayModalDate').textContent = `${yStr} 기록이 비어 있습니다. 어제 술을 드셨나요?`;
+      const modal = document.getElementById('yesterdayModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      document.getElementById('modalYesterdayClean').onclick = () => {
+        state.logs[yStr] = 'clean';
+        saveState();
+        modal.classList.add('hidden');
+        renderAll();
+      };
+      document.getElementById('modalYesterdayDrink').onclick = () => {
+        state.logs[yStr] = 'drink';
+        const dt = new Date(yStr + 'T21:00:00').getTime();
+        if (!state.lastDrinkTimestamp || dt >= state.lastDrinkTimestamp) {
+          state.lastDrinkTimestamp = dt;
+        }
+        saveState();
+        modal.classList.add('hidden');
+        renderAll();
+      };
+      document.getElementById('modalYesterdaySkip').onclick = () => {
+        state.lastPromptDismissed = todayStr;
+        saveState();
+        modal.classList.add('hidden');
+      };
+    }
+
     document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
-    });
-
-    document.querySelectorAll('[data-go-tab]').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-go-tab')));
-    });
-
-    document.querySelectorAll('[data-close-modal]').forEach(btn => {
-      btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
-    });
-
-    // Dashboard Quick Actions
-    document.getElementById('btnQuickDrink').addEventListener('click', () => openDrinkModal(getTodayKey()));
-    document.getElementById('btnTodaySober').addEventListener('click', () => markSober(getTodayKey()));
-
-    // Drink Modal Actions
-    document.querySelectorAll('.drink-preset-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const dateKey = document.getElementById('drinkModalDateInput').value || getTodayKey();
-        const pt = parseFloat(btn.getAttribute('data-drink-pt'));
-        const label = btn.getAttribute('data-drink-label');
-        recordDrink(dateKey, pt, label);
-        closeModal('drinkModal');
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
       });
     });
 
-    document.getElementById('btnModalMarkSober').addEventListener('click', () => {
-      const dateKey = document.getElementById('drinkModalDateInput').value || getTodayKey();
-      markSober(dateKey);
-      closeModal('drinkModal');
-    });
-
-    document.getElementById('btnModalDeleteLog').addEventListener('click', () => {
-      const dateKey = document.getElementById('drinkModalDateInput').value || getTodayKey();
-      deleteLog(dateKey);
-      closeModal('drinkModal');
-    });
-
-    document.getElementById('drinkModalDateInput').addEventListener('change', (e) => {
-      document.getElementById('drinkModalDateLabel').textContent = e.target.value;
-    });
-
-    // Yesterday Popup Actions
-    document.getElementById('btnYesterdaySober').addEventListener('click', () => {
-      markSober(getYesterdayKey());
-      closeModal('yesterdayPopup');
-    });
-
-    document.getElementById('btnYesterdayDrink').addEventListener('click', () => {
-      closeModal('yesterdayPopup');
-      openDrinkModal(getYesterdayKey());
-    });
-
-    // Calendar Navigation
-    document.getElementById('btnPrevMonth').addEventListener('click', () => {
-      calViewMonth--;
-      if (calViewMonth < 0) {
-        calViewMonth = 11;
-        calViewYear--;
+    document.getElementById('btnRecordDrinkNow').addEventListener('click', () => {
+      if (confirm('오늘 음주 기록을 추가할까요?\n수면·컨디션은 0%로 하락하고, 장기 지표(심혈관·대사·간)는 의학적 비율만큼 소폭 차감됩니다.')) {
+        const now = Date.now();
+        state.lastDrinkTimestamp = now;
+        state.logs[toDateStr(new Date(now))] = 'drink';
+        saveState();
+        renderAll();
       }
-      renderCalendar();
     });
 
-    document.getElementById('btnNextMonth').addEventListener('click', () => {
-      calViewMonth++;
-      if (calViewMonth > 11) {
-        calViewMonth = 0;
-        calViewYear++;
-      }
-      renderCalendar();
-    });
-
-    // Settings: Apply Manual Start Date & Time
-    document.getElementById('btnApplyStartDate').addEventListener('click', () => {
-      const val = document.getElementById('inputStartDateTime').value;
-      if (!val) {
-        showToast('날짜와 시간을 선택해 주세요.');
-        return;
-      }
-      const ts = new Date(val).getTime();
-      if (isNaN(ts)) {
-        showToast('올바른 날짜 형식이 아닙니다.');
-        return;
-      }
-      state.startTime = ts;
+    document.getElementById('btnRecordCleanToday').addEventListener('click', () => {
+      state.logs[toDateStr(new Date())] = 'clean';
       saveState();
       renderAll();
-      showToast('금주 시작 일시가 적용되었습니다.');
     });
 
-    // Settings: Export JSON Backup
+    document.getElementById('calPrev').addEventListener('click', () => {
+      calMonth--;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      renderCalendar();
+    });
+
+    document.getElementById('calNext').addEventListener('click', () => {
+      calMonth++;
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    });
+
+    document.getElementById('btnApplyManualTime').addEventListener('click', () => {
+      const val = document.getElementById('manualDateTime').value;
+      if (!val) return alert('날짜와 시간을 선택해 주세요.');
+      const ts = new Date(val).getTime();
+      if (isNaN(ts)) return alert('올바른 날짜 형식이 아닙니다.');
+      state.lastDrinkTimestamp = ts;
+      state.logs[toDateStr(new Date(ts))] = 'drink';
+      saveState();
+      renderAll();
+      alert('적용되었습니다.');
+    });
+
     document.getElementById('btnExportJson').addEventListener('click', () => {
-      try {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `liver_reset_backup_${getTodayKey()}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('백업 파일이 저장되었습니다.');
-      } catch (e) {
-        showToast('백업 내보내기 중 오류가 발생했습니다.');
-      }
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `liver-reset-backup-${toDateStr(new Date())}.json`;
+      a.click();
     });
 
-    // Settings: Import JSON Backup
     document.getElementById('inputImportJson').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
+      reader.onload = () => {
         try {
-          const imported = JSON.parse(ev.target.result);
-          if (typeof imported !== 'object' || !imported) throw new Error('Invalid JSON');
-          state = {
-            ...createDefaultState(),
-            ...imported,
-            logs: imported.logs && typeof imported.logs === 'object' ? imported.logs : {}
-          };
+          state = JSON.parse(reader.result);
+          if (!state.logs) state.logs = {};
           saveState();
           renderAll();
-          showToast('백업 데이터가 복구되었습니다.');
+          alert('백업 데이터를 불러왔습니다.');
         } catch (err) {
-          showToast('올바른 백업 파일이 아닙니다.');
+          alert('올바른 JSON 백업 파일이 아닙니다.');
         }
       };
       reader.readAsText(file);
-      e.target.value = '';
     });
 
-    // Settings: Reset Data
-    document.getElementById('btnOpenResetModal').addEventListener('click', () => {
-      document.getElementById('resetModal').classList.remove('hidden');
+    document.getElementById('btnResetAll').addEventListener('click', () => {
+      if (confirm('정말 모든 기록을 삭제할까요? 이 작업은 되돌릴 수 없습니다.')) {
+        localStorage.removeItem(STORAGE_KEY);
+        state = loadState();
+        renderAll();
+      }
     });
 
-    document.getElementById('btnConfirmReset').addEventListener('click', () => {
-      state = createDefaultState();
-      saveState();
-      renderAll();
-      closeModal('resetModal');
-      showToast('모든 데이터가 초기화되었습니다.');
-    });
-
-    // Initial Boot
-    window.addEventListener('DOMContentLoaded', () => {
-      renderAll();
-      checkYesterdayPopup();
-      // Live refresh every 60 seconds for timers & detox progress
-      setInterval(() => {
-        if (activeTab === 'dashboard' || activeTab === 'report') {
-          renderDashboard();
-          renderReport();
-        }
-      }, 60000);
-    });
+    renderAll();
+    checkYesterdayPrompt();
+    setInterval(renderAll, 60000);
   </script>
 </body>
 </html>
