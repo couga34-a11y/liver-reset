@@ -76,10 +76,18 @@
         <p id="dashTimerText" class="text-sm text-gray-300 font-medium mt-4 tabular-nums">연속 금주 0일 0시간</p>
         <p id="dashLastDrinkText" class="text-[11px] text-gray-500 mt-1">최근 음주 기록 없음</p>
 
-        <!-- 오늘의 운동 가이드 배지 -->
         <div id="dashWorkoutBadge" class="mt-4 w-full py-2.5 px-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs font-semibold text-emerald-300">
           🏋️ 오늘 운동 가이드: 고중량 · 스텝밀 고강도 OK
         </div>
+      </div>
+
+      <!-- 해독 중일 때만 뜨는 회복 체크리스트 -->
+      <div id="detoxChecklistCard" class="card p-4 space-y-2.5 hidden border-amber-500/30 bg-[#181611]">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold text-amber-300">💧 해독 회복 부스터 체크리스트</h3>
+          <span class="text-[10px] text-amber-400/80">체크당 컨디션 +2%</span>
+        </div>
+        <div id="detoxChecklistItems" class="grid grid-cols-1 gap-1.5 text-xs"></div>
       </div>
 
       <div class="grid grid-cols-2 gap-3">
@@ -101,6 +109,11 @@
           오늘 금주 체크
         </button>
       </div>
+
+      <!-- 마시기 전 시뮬레이터 버튼 -->
+      <button id="btnOpenSimulator" class="w-full py-3 rounded-xl bg-[#131920] hover:bg-[#1a222b] border border-[#2a3644] text-gray-300 font-semibold text-xs flex items-center justify-center gap-1.5 active:scale-[0.99] transition">
+        <span>🤔 오늘 마실까 말까? 미리 시뮬레이션</span>
+      </button>
     </section>
 
     <!-- 2. 회복 리포트 탭 -->
@@ -116,7 +129,6 @@
         </div>
       </div>
 
-      <!-- 운동 연계 카드 -->
       <div class="card p-4 space-y-3 border-emerald-500/25 bg-[#111a1f]">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-emerald-400">💪 운동 · 대사 실시간 상태</span>
@@ -135,7 +147,6 @@
         <p id="workoutAdviceText" class="text-[11px] text-gray-400 leading-relaxed"></p>
       </div>
 
-      <!-- 컨디션 회복 (3일) -->
       <div class="card p-4 space-y-2.5">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
@@ -150,7 +161,6 @@
         <p id="descCondition" class="text-[11px] text-gray-400 leading-relaxed"></p>
       </div>
 
-      <!-- 수면 질 회복 (7일) -->
       <div class="card p-4 space-y-2.5">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
@@ -165,7 +175,6 @@
         <p id="descSleep" class="text-[11px] text-gray-400 leading-relaxed"></p>
       </div>
 
-      <!-- 심혈관 부담 감소 (14일) -->
       <div class="card p-4 space-y-2.5">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
@@ -180,7 +189,6 @@
         <p id="descCardio" class="text-[11px] text-gray-400 leading-relaxed"></p>
       </div>
 
-      <!-- 대사·체중 관리 (30일) -->
       <div class="card p-4 space-y-2.5">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
@@ -195,7 +203,6 @@
         <p id="descMeta" class="text-[11px] text-gray-400 leading-relaxed"></p>
       </div>
 
-      <!-- 간 회복도 (60일) -->
       <div class="card p-4 space-y-2.5">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
@@ -250,35 +257,48 @@
         </div>
       </div>
 
+      <!-- 최근 8주 요일별 음주 히트맵 -->
+      <div class="card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold text-gray-200">📊 최근 8주 요일별 음주 패턴</h3>
+          <span class="text-[10px] text-gray-500">회식/주말 빈도</span>
+        </div>
+        <div id="weekdayChart" class="grid grid-cols-7 gap-2 items-end h-24 pt-2"></div>
+      </div>
+
       <p class="text-[11px] text-center text-gray-500">날짜를 누르면 금주 / 음주 / 미정 상태를 직접 변경할 수 있습니다.</p>
     </section>
 
     <!-- 4. 설정 탭 -->
     <section id="tab-settings" class="tab-content space-y-3">
-      <!-- 월간 음주 목표 설정 -->
       <div class="card p-4 space-y-3">
         <h3 class="font-bold text-sm">월간 음주 목표 횟수</h3>
-        <p class="text-xs text-gray-400">한 달에 허용할 최대 음주 횟수를 설정합니다.</p>
         <div class="flex items-center gap-2">
           <input id="inputMonthlyLimit" type="number" min="0" max="31" class="flex-1 bg-[#0b0f14] border border-[#2a3644] rounded-xl px-3 py-2.5 text-sm text-gray-100" />
           <button id="btnSaveMonthlyLimit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm">저장</button>
         </div>
       </div>
 
-      <!-- 시작/최근 음주 일시 직접 설정 -->
+      <div class="card p-4 space-y-3">
+        <h3 class="font-bold text-sm">체중 설정 (알코올 분해 계산용)</h3>
+        <p class="text-xs text-gray-400">혈중알코올농도(BAC) 및 완전 해독 시간 계산에 사용됩니다.</p>
+        <div class="flex items-center gap-2">
+          <input id="inputWeightKg" type="number" min="35" max="150" class="flex-1 bg-[#0b0f14] border border-[#2a3644] rounded-xl px-3 py-2.5 text-sm text-gray-100" />
+          <span class="text-xs text-gray-400">kg</span>
+          <button id="btnSaveWeight" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm">저장</button>
+        </div>
+      </div>
+
       <div class="card p-4 space-y-3">
         <h3 class="font-bold text-sm">기존 금주 / 최근 음주 일시 직접 설정</h3>
-        <p class="text-xs text-gray-400">날짜와 시간을 지정해 마지막 음주(해독 시작) 시점을 조정합니다.</p>
         <input id="manualDateTime" type="datetime-local" class="w-full bg-[#0b0f14] border border-[#2a3644] rounded-xl px-3 py-2.5 text-sm text-gray-100" />
         <button id="btnApplyManualTime" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition">
           이 시점 기준으로 적용
         </button>
       </div>
 
-      <!-- JSON 백업 및 복구 -->
       <div class="card p-4 space-y-3">
         <h3 class="font-bold text-sm">데이터 백업 및 복구</h3>
-        <p class="text-xs text-gray-400">기기를 바꾸거나 주소를 옮길 때 JSON 파일로 기록을 안전하게 보관하세요.</p>
         <div class="grid grid-cols-2 gap-2.5">
           <button id="btnExportJson" class="py-2.5 rounded-xl bg-[#1c2530] hover:bg-[#253140] border border-[#2d3b4b] text-sm font-semibold">
             백업 내보내기
@@ -290,10 +310,8 @@
         </div>
       </div>
 
-      <!-- 초기화 -->
       <div class="card p-4 space-y-2.5">
         <h3 class="font-bold text-sm text-rose-400">전체 데이터 초기화</h3>
-        <p class="text-xs text-gray-400">저장된 모든 음주/금주 기록을 삭제합니다.</p>
         <button id="btnResetAll" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-semibold text-sm">
           기록 전체 삭제
         </button>
@@ -323,26 +341,62 @@
     </div>
   </nav>
 
-  <!-- 음주 강도 선택 팝업 -->
-  <div id="drinkModal" class="fixed inset-0 z-50 bg-black/75 hidden items-center justify-center p-4">
-    <div class="card w-full max-w-xs p-5 space-y-3 text-center">
-      <h3 class="text-base font-bold">오늘 음주 강도를 선택하세요</h3>
-      <p class="text-[11px] text-gray-400">강도에 따라 장기 지표 차감량이 달라집니다.</p>
-      <div class="space-y-2 pt-1">
-        <button data-level="light" class="drink-level-btn w-full py-2.5 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 font-semibold text-sm flex justify-between items-center">
-          <span>가볍게 (1~2잔)</span>
-          <span class="text-[10px] opacity-80">차감 0.5배</span>
-        </button>
-        <button data-level="normal" class="drink-level-btn w-full py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-semibold text-sm flex justify-between items-center">
-          <span>보통 (반병~1병)</span>
-          <span class="text-[10px] opacity-80">차감 1.0배</span>
-        </button>
-        <button data-level="heavy" class="drink-level-btn w-full py-2.5 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-semibold text-sm flex justify-between items-center">
-          <span>과음 (1병 이상)</span>
-          <span class="text-[10px] opacity-80">차감 1.5배</span>
-        </button>
+  <!-- 음주 강도 & 주종별 해독 시간 계산기 모달 -->
+  <div id="drinkModal" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4">
+    <div class="card w-full max-w-xs p-5 space-y-3">
+      <h3 class="text-base font-bold text-center">오늘 음주 기록 & 해독 계산</h3>
+      <p class="text-[11px] text-gray-400 text-center">주종과 잔 수를 입력하면 예상 해독 시간이 자동 계산됩니다.</p>
+
+      <div class="space-y-2 text-xs pt-1">
+        <div class="flex items-center justify-between bg-[#0b0f14] px-3 py-2 rounded-xl border border-[#222c38]">
+          <span>소주(새로, 16도 / 50ml 잔)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="calc-minus w-7 h-7 rounded-lg bg-[#1c2530]" data-type="soju">-</button>
+            <span id="cntSoju" class="w-4 text-center font-bold">0</span>
+            <button type="button" class="calc-plus w-7 h-7 rounded-lg bg-[#1c2530]" data-type="soju">+</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between bg-[#0b0f14] px-3 py-2 rounded-xl border border-[#222c38]">
+          <span>연태고량주(34도 / 30ml 잔)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="calc-minus w-7 h-7 rounded-lg bg-[#1c2530]" data-type="kaoliang">-</button>
+            <span id="cntKaoliang" class="w-4 text-center font-bold">0</span>
+            <button type="button" class="calc-plus w-7 h-7 rounded-lg bg-[#1c2530]" data-type="kaoliang">+</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between bg-[#0b0f14] px-3 py-2 rounded-xl border border-[#222c38]">
+          <span>맥주(4.5도 / 355ml 캔)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="calc-minus w-7 h-7 rounded-lg bg-[#1c2530]" data-type="beer">-</button>
+            <span id="cntBeer" class="w-4 text-center font-bold">0</span>
+            <button type="button" class="calc-plus w-7 h-7 rounded-lg bg-[#1c2530]" data-type="beer">+</button>
+          </div>
+        </div>
       </div>
-      <button id="btnCloseDrinkModal" class="text-xs text-gray-500 underline pt-1">취소</button>
+
+      <div id="bacPreview" class="rounded-xl bg-amber-500/10 border border-amber-500/25 p-3 text-center space-y-0.5">
+        <p class="text-[11px] text-amber-300/80">예상 해독 시간 (체중 <span id="bacWeightLabel">59</span>kg 기준)</p>
+        <p id="bacResultText" class="text-sm font-bold text-amber-300">0시간 · 기본(보통) 강도</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="btnCloseDrinkModal" class="py-2.5 rounded-xl bg-[#1c2530] text-gray-300 text-sm font-semibold">취소</button>
+        <button id="btnConfirmDrink" class="py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold">기록 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 오늘 마실까 말까 시뮬레이터 모달 -->
+  <div id="simModal" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4">
+    <div class="card w-full max-w-xs p-5 space-y-3">
+      <h3 class="text-base font-bold text-center">🤔 오늘 마시면 어떻게 될까?</h3>
+      <div class="flex gap-1.5 text-xs">
+        <button data-sim="light" class="sim-lv flex-1 py-1.5 rounded-lg bg-[#1c2530] text-gray-300 border border-transparent">가볍게</button>
+        <button data-sim="normal" class="sim-lv flex-1 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold">보통</button>
+        <button data-sim="heavy" class="sim-lv flex-1 py-1.5 rounded-lg bg-[#1c2530] text-gray-300 border border-transparent">과음</button>
+      </div>
+      <div id="simBody" class="space-y-2 text-xs bg-[#0b0f14] p-3 rounded-xl border border-[#222c38]"></div>
+      <button id="btnCloseSimModal" class="w-full py-2.5 rounded-xl bg-[#1c2530] text-gray-200 text-sm font-semibold">닫기 (참자!)</button>
     </div>
   </div>
 
@@ -361,9 +415,15 @@
 
   <script>
     const STORAGE_KEY = 'liver_reset_v1';
-    const DETOX_HOURS = 24;
+    const DEFAULT_DETOX_HOURS = 24;
     const MS_PER_HOUR = 3600000;
     const MS_PER_DAY = 86400000;
+    const CHECKLIST_ITEMS = [
+      { id: 'water', label: '물 1.5L 이상 마시기' },
+      { id: 'electrolyte', label: '이온음료 / 전해질 보충' },
+      { id: 'supp', label: '오메가3 · 마그네슘 챙기기' },
+      { id: 'rest', label: '충분한 수면 / 가벼운 산책' }
+    ];
 
     function toDateStr(date) {
       const y = date.getFullYear();
@@ -379,16 +439,21 @@
           const parsed = JSON.parse(raw);
           if (!parsed.logs) parsed.logs = {};
           if (!parsed.drinkLevels) parsed.drinkLevels = {};
+          if (!parsed.checklist) parsed.checklist = {};
           if (typeof parsed.monthlyLimit !== 'number') parsed.monthlyLimit = 4;
+          if (typeof parsed.weightKg !== 'number') parsed.weightKg = 59;
           return parsed;
         }
       } catch (e) {}
       return {
         startDate: toDateStr(new Date()),
         lastDrinkTimestamp: null,
+        lastDetoxHours: DEFAULT_DETOX_HOURS,
         monthlyLimit: 4,
+        weightKg: 59,
         logs: {},
         drinkLevels: {},
+        checklist: {},
         lastPromptDismissed: null
       };
     }
@@ -408,26 +473,19 @@
       return 1.0;
     }
 
-    // 과거 전체 로그 기반 장기 3대 지표 재계산 (초기화 대신 강도별 차감)
     function recalculateMetricsFromLogs() {
       const todayStr = toDateStr(new Date());
       const logDates = Object.keys(state.logs).sort();
       let startStr = state.startDate || todayStr;
-      if (logDates.length > 0 && logDates[0] < startStr) {
-        startStr = logDates[0];
-      }
+      if (logDates.length > 0 && logDates[0] < startStr) startStr = logDates[0];
 
-      let cardio = 100;
-      let meta = 100;
-      let liver = 100;
-
+      let cardio = 100, meta = 100, liver = 100;
       const cursor = new Date(startStr + 'T00:00:00');
       const today = new Date(todayStr + 'T00:00:00');
 
       while (cursor <= today) {
         const ds = toDateStr(cursor);
         const val = state.logs[ds];
-
         if (val === 'drink') {
           const mult = getLevelMultiplier(ds);
           cardio = Math.max(0, cardio - 15 * mult);
@@ -443,19 +501,23 @@
       return { cardio, meta, liver };
     }
 
+    function getTodayChecklistBonus() {
+      const todayStr = toDateStr(new Date());
+      const done = state.checklist[todayStr] || [];
+      return done.length * 2;
+    }
+
     function calculateMedicalMetrics() {
       const now = Date.now();
       const refTime = state.lastDrinkTimestamp || (state.startDate ? new Date(state.startDate + 'T00:00:00').getTime() : now);
       const elapsedMs = Math.max(0, now - refTime);
       const daysSince = elapsedMs / MS_PER_DAY;
       const hoursSince = elapsedMs / MS_PER_HOUR;
+      const detoxTargetHours = state.lastDetoxHours || DEFAULT_DETOX_HOURS;
 
-      // 컨디션 회복: 0% -> 3일(72시간) 차 100%
-      const condition = state.lastDrinkTimestamp
-        ? Math.min(100, (daysSince / 3) * 100)
-        : 100;
+      const baseCondition = state.lastDrinkTimestamp ? Math.min(100, (daysSince / 3) * 100) : 100;
+      const condition = Math.min(100, baseCondition + (hoursSince < detoxTargetHours ? getTodayChecklistBonus() : 0));
 
-      // 수면 질 회복: 음주 직후 0% -> 1일 후부터 상승 -> 7일 차 100%
       let sleep = 100;
       if (state.lastDrinkTimestamp) {
         sleep = daysSince >= 1 ? Math.min(100, ((daysSince - 1) / 6) * 100) : 0;
@@ -463,12 +525,9 @@
 
       const { cardio, meta, liver } = recalculateMetricsFromLogs();
       const overall = (condition + sleep + cardio + meta + liver) / 5;
+      const detoxPct = state.lastDrinkTimestamp ? Math.min(100, (hoursSince / detoxTargetHours) * 100) : 100;
 
-      const detoxPct = state.lastDrinkTimestamp
-        ? Math.min(100, (hoursSince / DETOX_HOURS) * 100)
-        : 100;
-
-      return { overall, condition, sleep, cardio, meta, liver, detoxPct, daysSince, hoursSince };
+      return { overall, condition, sleep, cardio, meta, liver, detoxPct, detoxTargetHours, daysSince, hoursSince };
     }
 
     function getMedicalComment(type, score, days) {
@@ -502,8 +561,7 @@
     function getMonthCounts(year, month) {
       const todayStr = toDateStr(new Date());
       const daysInMonth = new Date(year, month + 1, 0).getDate();
-      let clean = 0;
-      let drink = 0;
+      let clean = 0, drink = 0;
       for (let d = 1; d <= daysInMonth; d++) {
         const ds = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         if (ds > todayStr) continue;
@@ -515,12 +573,61 @@
       return { clean, drink };
     }
 
+    function renderChecklist(isDetoxing) {
+      const card = document.getElementById('detoxChecklistCard');
+      if (!isDetoxing) { card.classList.add('hidden'); return; }
+      card.classList.remove('hidden');
+      const todayStr = toDateStr(new Date());
+      const done = state.checklist[todayStr] || [];
+      const wrap = document.getElementById('detoxChecklistItems');
+      wrap.innerHTML = '';
+      CHECKLIST_ITEMS.forEach(item => {
+        const checked = done.includes(item.id);
+        const btn = document.createElement('button');
+        btn.className = `flex items-center gap-2 px-3 py-2 rounded-xl border text-left transition ${checked ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-[#0b0f14] border-[#26313d] text-gray-300'}`;
+        btn.innerHTML = `<span>${checked ? '✅' : '⬜'}</span><span>${item.label}</span>`;
+        btn.onclick = () => {
+          if (!state.checklist[todayStr]) state.checklist[todayStr] = [];
+          const idx = state.checklist[todayStr].indexOf(item.id);
+          if (idx >= 0) state.checklist[todayStr].splice(idx, 1);
+          else state.checklist[todayStr].push(item.id);
+          saveState();
+          renderAll();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderWeekdayHeatmap() {
+      const labels = ['일', '월', '화', '수', '목', '금', '토'];
+      const counts = [0, 0, 0, 0, 0, 0, 0];
+      const today = new Date();
+      for (let i = 0; i < 56; i++) {
+        const d = new Date(today);
+        d.setDate(today.getDate() - i);
+        if (state.logs[toDateStr(d)] === 'drink') counts[d.getDay()]++;
+      }
+      const maxVal = Math.max(1, ...counts);
+      const wrap = document.getElementById('weekdayChart');
+      wrap.innerHTML = '';
+      counts.forEach((cnt, idx) => {
+        const pct = Math.round((cnt / maxVal) * 100);
+        const barColor = cnt === 0 ? 'bg-[#1f2933]' : (cnt >= maxVal ? 'bg-amber-500' : 'bg-amber-500/60');
+        wrap.innerHTML += `
+          <div class="flex flex-col items-center gap-1 h-full justify-end">
+            <span class="text-[10px] text-gray-400 tabular-nums">${cnt}</span>
+            <div class="w-full max-w-[26px] rounded-t-md ${barColor}" style="height: ${Math.max(8, pct * 0.72)}%"></div>
+            <span class="text-[10px] ${idx === 0 ? 'text-rose-400' : idx === 6 ? 'text-sky-400' : 'text-gray-400'}">${labels[idx]}</span>
+          </div>
+        `;
+      });
+    }
+
     function renderAll() {
       const m = calculateMedicalMetrics();
 
       const ring = document.getElementById('detoxRing');
-      const radius = 84;
-      const circumference = 2 * Math.PI * radius;
+      const circumference = 2 * Math.PI * 84;
       ring.style.strokeDasharray = circumference;
       ring.style.strokeDashoffset = circumference * (1 - m.detoxPct / 100);
 
@@ -548,9 +655,11 @@
         dashTitle.textContent = '알콜 분해 해독 중';
         dashTitle.className = 'text-sm font-semibold text-amber-400 mb-4';
         dashSub.textContent = '해독 진행 중';
-        const remainH = Math.max(0, DETOX_HOURS - m.hoursSince);
+        const remainH = Math.max(0, m.detoxTargetHours - m.hoursSince);
         dashTimer.textContent = `해독 진행 중 · 남은 시간 ${Math.floor(remainH)}시간 ${Math.floor((remainH % 1) * 60)}분`;
       }
+
+      renderChecklist(!isDetoxDone);
 
       // 운동 연계 지표
       const wBadge = document.getElementById('dashWorkoutBadge');
@@ -605,8 +714,8 @@
       const limit = state.monthlyLimit ?? 4;
       document.getElementById('dashMonthGoal').textContent = `${mc.drink} / ${limit}회`;
       document.getElementById('inputMonthlyLimit').value = limit;
+      document.getElementById('inputWeightKg').value = state.weightKg ?? 59;
 
-      // 5대 지표 반영
       document.getElementById('scoreCondition').textContent = `${Math.round(m.condition)}%`;
       document.getElementById('barCondition').style.width = `${m.condition}%`;
       document.getElementById('descCondition').textContent = getMedicalComment('condition', m.condition, m.daysSince);
@@ -628,12 +737,12 @@
       document.getElementById('descLiver').textContent = getMedicalComment('liver', m.liver, m.daysSince);
 
       renderCalendar();
+      renderWeekdayHeatmap();
     }
 
     function renderCalendar() {
       const todayStr = toDateStr(new Date());
       document.getElementById('calTitle').textContent = `${calYear}년 ${calMonth + 1}월`;
-
       const counts = getMonthCounts(calYear, calMonth);
       const limit = state.monthlyLimit ?? 4;
       const remain = Math.max(0, limit - counts.drink);
@@ -645,25 +754,15 @@
       const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
       const grid = document.getElementById('calGrid');
       grid.innerHTML = '';
-
       for (let i = 0; i < firstDay; i++) grid.innerHTML += '<div></div>';
 
       for (let d = 1; d <= daysInMonth; d++) {
         const ds = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const val = state.logs[ds];
-        let cls = 'bg-[#1a222b] text-gray-500 border-[#26313d]';
-        let label = '미정';
-
-        if (val === 'drink') {
-          cls = 'bg-amber-500/20 text-amber-300 border-amber-500/50 font-bold';
-          label = '음주';
-        } else if (val === 'clean' || (!val && ds < todayStr)) {
-          cls = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 font-semibold';
-          label = '금주';
-        } else if (ds === todayStr) {
-          cls = 'bg-[#1a222b] text-gray-200 border-gray-500 font-semibold';
-          label = '미정';
-        }
+        let cls = 'bg-[#1a222b] text-gray-500 border-[#26313d]', label = '미정';
+        if (val === 'drink') { cls = 'bg-amber-500/20 text-amber-300 border-amber-500/50 font-bold'; label = '음주'; }
+        else if (val === 'clean' || (!val && ds < todayStr)) { cls = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 font-semibold'; label = '금주'; }
+        else if (ds === todayStr) { cls = 'bg-[#1a222b] text-gray-200 border-gray-500 font-semibold'; label = '미정'; }
 
         const btn = document.createElement('button');
         btn.className = `aspect-square rounded-xl border flex flex-col items-center justify-center text-xs ${cls}`;
@@ -676,9 +775,7 @@
             state.logs[ds] = 'drink';
             state.drinkLevels[ds] = state.drinkLevels[ds] || 'normal';
             const dt = new Date(ds + 'T21:00:00').getTime();
-            if (!state.lastDrinkTimestamp || dt >= state.lastDrinkTimestamp) {
-              state.lastDrinkTimestamp = dt;
-            }
+            if (!state.lastDrinkTimestamp || dt >= state.lastDrinkTimestamp) state.lastDrinkTimestamp = dt;
           } else {
             delete state.logs[ds];
             delete state.drinkLevels[ds];
@@ -690,42 +787,76 @@
       }
     }
 
+    // 음주 계산기 상태
+    const calcCounts = { soju: 0, kaoliang: 0, beer: 0 };
+    function updateBacPreview() {
+      const w = state.weightKg || 59;
+      // 순수 알코올(g) = 용량(ml) * 도수 * 0.7894
+      const g = (calcCounts.soju * 50 * 0.16 + calcCounts.kaoliang * 30 * 0.34 + calcCounts.beer * 355 * 0.045) * 0.7894;
+      // 위드마크 공식 (남성 계수 0.68, 분해속도 시간당 0.015%)
+      const peakBac = g > 0 ? (g / (w * 0.68 * 10)) : 0;
+      const hours = peakBac > 0 ? Math.max(2, Math.ceil((peakBac / 0.015) * 1.15)) : 24;
+      let level = 'normal', lvText = '보통(1.0배)';
+      if (g > 0 && g <= 22) { level = 'light'; lvText = '가볍게(0.5배)'; }
+      else if (g >= 55) { level = 'heavy'; lvText = '과음(1.5배)'; }
+
+      document.getElementById('cntSoju').textContent = calcCounts.soju;
+      document.getElementById('cntKaoliang').textContent = calcCounts.kaoliang;
+      document.getElementById('cntBeer').textContent = calcCounts.beer;
+      document.getElementById('bacWeightLabel').textContent = w;
+      document.getElementById('bacResultText').textContent = g > 0
+        ? `약 ${hours}시간 · ${lvText} (BAC ~${peakBac.toFixed(3)}%)`
+        : `기본 24시간 · ${lvText}`;
+      return { hours, level };
+    }
+
+    // 시뮬레이터
+    function renderSimulator(lv) {
+      const mult = lv === 'light' ? 0.5 : lv === 'heavy' ? 1.5 : 1.0;
+      const cur = calculateMedicalMetrics();
+      const now = new Date();
+      const mc = getMonthCounts(now.getFullYear(), now.getMonth());
+      const limit = state.monthlyLimit ?? 4;
+      const body = document.getElementById('simBody');
+      const row = (name, before, drop) => {
+        const after = Math.max(0, before - drop);
+        return `<div class="flex justify-between"><span>${name}</span><span class="tabular-nums"><b class="text-gray-300">${Math.round(before)}%</b> → <b class="text-rose-400">${Math.round(after)}%</b> <span class="text-[10px] text-rose-400/80">(-${Math.round(drop)}%)</span></span></div>`;
+      };
+      body.innerHTML =
+        row('컨디션 (3일)', cur.condition, cur.condition) +
+        row('수면 질 (7일)', cur.sleep, cur.sleep) +
+        row('심혈관 (14일)', cur.cardio, 15 * mult) +
+        row('대사·체중 (30일)', cur.meta, 10 * mult) +
+        row('간 회복도 (60일)', cur.liver, 7 * mult) +
+        `<div class="pt-2 mt-1 border-t border-[#222c38] flex justify-between text-amber-300"><span>이번 달 목표</span><b>${mc.drink}회 → ${mc.drink + 1} / ${limit}회</b></div>`;
+    }
+
     function checkYesterdayPrompt() {
       const yesterday = new Date();
       yesterday.setDate(yesterday.getDate() - 1);
       const yStr = toDateStr(yesterday);
       const todayStr = toDateStr(new Date());
-
       if (state.logs[yStr] || state.lastPromptDismissed === todayStr) return;
 
       document.getElementById('yesterdayModalDate').textContent = `${yStr} 기록이 비어 있습니다. 어제 술을 드셨나요?`;
       const modal = document.getElementById('yesterdayModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-
       document.getElementById('modalYesterdayClean').onclick = () => {
-        state.logs[yStr] = 'clean';
-        saveState();
-        modal.classList.add('hidden');
-        renderAll();
+        state.logs[yStr] = 'clean'; saveState(); modal.classList.add('hidden'); renderAll();
       };
       document.getElementById('modalYesterdayDrink').onclick = () => {
-        state.logs[yStr] = 'drink';
-        state.drinkLevels[yStr] = 'normal';
+        state.logs[yStr] = 'drink'; state.drinkLevels[yStr] = 'normal';
         const dt = new Date(yStr + 'T21:00:00').getTime();
         if (!state.lastDrinkTimestamp || dt >= state.lastDrinkTimestamp) state.lastDrinkTimestamp = dt;
-        saveState();
-        modal.classList.add('hidden');
-        renderAll();
+        saveState(); modal.classList.add('hidden'); renderAll();
       };
       document.getElementById('modalYesterdaySkip').onclick = () => {
-        state.lastPromptDismissed = todayStr;
-        saveState();
-        modal.classList.add('hidden');
+        state.lastPromptDismissed = todayStr; saveState(); modal.classList.add('hidden');
       };
     }
 
-    // 이벤트 바인딩
+    // 이벤트 연결
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -736,102 +867,95 @@
     });
 
     const drinkModal = document.getElementById('drinkModal');
-    document.getElementById('btnRecordDrinkNow').addEventListener('click', () => {
-      drinkModal.classList.remove('hidden');
-      drinkModal.classList.add('flex');
-    });
-    document.getElementById('btnCloseDrinkModal').addEventListener('click', () => {
-      drinkModal.classList.add('hidden');
-    });
-    document.querySelectorAll('.drink-level-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const level = btn.dataset.level;
-        const now = Date.now();
-        const todayStr = toDateStr(new Date(now));
-        state.lastDrinkTimestamp = now;
-        state.logs[todayStr] = 'drink';
-        state.drinkLevels[todayStr] = level;
-        saveState();
-        drinkModal.classList.add('hidden');
-        renderAll();
-      });
-    });
-
-    document.getElementById('btnRecordCleanToday').addEventListener('click', () => {
-      const todayStr = toDateStr(new Date());
-      state.logs[todayStr] = 'clean';
-      delete state.drinkLevels[todayStr];
+    document.getElementById('btnRecordDrinkNow').onclick = () => {
+      calcCounts.soju = 0; calcCounts.kaoliang = 0; calcCounts.beer = 0;
+      updateBacPreview();
+      drinkModal.classList.remove('hidden'); drinkModal.classList.add('flex');
+    };
+    document.getElementById('btnCloseDrinkModal').onclick = () => drinkModal.classList.add('hidden');
+    document.querySelectorAll('.calc-plus').forEach(b => b.onclick = () => { calcCounts[b.dataset.type]++; updateBacPreview(); });
+    document.querySelectorAll('.calc-minus').forEach(b => b.onclick = () => { calcCounts[b.dataset.type] = Math.max(0, calcCounts[b.dataset.type] - 1); updateBacPreview(); });
+    document.getElementById('btnConfirmDrink').onclick = () => {
+      const { hours, level } = updateBacPreview();
+      const now = Date.now();
+      const todayStr = toDateStr(new Date(now));
+      state.lastDrinkTimestamp = now;
+      state.lastDetoxHours = hours;
+      state.logs[todayStr] = 'drink';
+      state.drinkLevels[todayStr] = level;
       saveState();
+      drinkModal.classList.add('hidden');
       renderAll();
+    };
+
+    const simModal = document.getElementById('simModal');
+    document.getElementById('btnOpenSimulator').onclick = () => {
+      renderSimulator('normal');
+      simModal.classList.remove('hidden'); simModal.classList.add('flex');
+    };
+    document.getElementById('btnCloseSimModal').onclick = () => simModal.classList.add('hidden');
+    document.querySelectorAll('.sim-lv').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.sim-lv').forEach(b => b.className = 'sim-lv flex-1 py-1.5 rounded-lg bg-[#1c2530] text-gray-300 border border-transparent');
+        btn.className = 'sim-lv flex-1 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold';
+        renderSimulator(btn.dataset.sim);
+      };
     });
 
-    document.getElementById('btnSaveMonthlyLimit').addEventListener('click', () => {
+    document.getElementById('btnRecordCleanToday').onclick = () => {
+      const todayStr = toDateStr(new Date());
+      state.logs[todayStr] = 'clean'; delete state.drinkLevels[todayStr];
+      saveState(); renderAll();
+    };
+    document.getElementById('btnSaveMonthlyLimit').onclick = () => {
       const val = parseInt(document.getElementById('inputMonthlyLimit').value, 10);
       if (isNaN(val) || val < 0) return alert('0 이상의 숫자를 입력해 주세요.');
-      state.monthlyLimit = val;
-      saveState();
-      renderAll();
-      alert('월간 목표 횟수가 저장되었습니다.');
-    });
-
-    document.getElementById('calPrev').addEventListener('click', () => {
-      calMonth--;
-      if (calMonth < 0) { calMonth = 11; calYear--; }
-      renderCalendar();
-    });
-    document.getElementById('calNext').addEventListener('click', () => {
-      calMonth++;
-      if (calMonth > 11) { calMonth = 0; calYear++; }
-      renderCalendar();
-    });
-
-    document.getElementById('btnApplyManualTime').addEventListener('click', () => {
+      state.monthlyLimit = val; saveState(); renderAll(); alert('월간 목표 횟수가 저장되었습니다.');
+    };
+    document.getElementById('btnSaveWeight').onclick = () => {
+      const val = parseFloat(document.getElementById('inputWeightKg').value);
+      if (isNaN(val) || val < 30) return alert('올바른 체중을 입력해 주세요.');
+      state.weightKg = val; saveState(); renderAll(); alert('체중이 저장되었습니다.');
+    };
+    document.getElementById('calPrev').onclick = () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); };
+    document.getElementById('calNext').onclick = () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); };
+    document.getElementById('btnApplyManualTime').onclick = () => {
       const val = document.getElementById('manualDateTime').value;
       if (!val) return alert('날짜와 시간을 선택해 주세요.');
       const ts = new Date(val).getTime();
       if (isNaN(ts)) return alert('올바른 날짜 형식이 아닙니다.');
-      state.lastDrinkTimestamp = ts;
-      state.logs[toDateStr(new Date(ts))] = 'drink';
-      saveState();
-      renderAll();
-      alert('적용되었습니다.');
-    });
-
-    document.getElementById('btnExportJson').addEventListener('click', () => {
+      state.lastDrinkTimestamp = ts; state.logs[toDateStr(new Date(ts))] = 'drink';
+      saveState(); renderAll(); alert('적용되었습니다.');
+    };
+    document.getElementById('btnExportJson').onclick = () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = `liver-reset-backup-${toDateStr(new Date())}.json`;
       a.click();
-    });
-
-    document.getElementById('inputImportJson').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
+    };
+    document.getElementById('inputImportJson').onchange = (e) => {
+      const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
           state = JSON.parse(reader.result);
           if (!state.logs) state.logs = {};
           if (!state.drinkLevels) state.drinkLevels = {};
+          if (!state.checklist) state.checklist = {};
           if (typeof state.monthlyLimit !== 'number') state.monthlyLimit = 4;
-          saveState();
-          renderAll();
-          alert('백업 데이터를 불러왔습니다.');
-        } catch (err) {
-          alert('올바른 JSON 백업 파일이 아닙니다.');
-        }
+          if (typeof state.weightKg !== 'number') state.weightKg = 59;
+          saveState(); renderAll(); alert('백업 데이터를 불러왔습니다.');
+        } catch (err) { alert('올바른 JSON 백업 파일이 아닙니다.'); }
       };
       reader.readAsText(file);
-    });
-
-    document.getElementById('btnResetAll').addEventListener('click', () => {
+    };
+    document.getElementById('btnResetAll').onclick = () => {
       if (confirm('정말 모든 기록을 삭제할까요? 이 작업은 되돌릴 수 없습니다.')) {
         localStorage.removeItem(STORAGE_KEY);
-        state = loadState();
-        renderAll();
+        state = loadState(); renderAll();
       }
-    });
+    };
 
     renderAll();
     checkYesterdayPrompt();
