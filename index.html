@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_code = '''<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
@@ -1113,8 +1113,7 @@
       e.target.value = '';
     };
     document.getElementById('btnResetAll').onclick = () => {
-      if (confirm('정말 모든 기록을 삭제할까요?
-삭제된 날짜는 금주가 아닌 "미기록" 상태로 초기화됩니다.')) {
+      if (confirm('정말 모든 기록을 삭제할까요?\n삭제된 날짜는 금주가 아닌 "미기록" 상태로 초기화됩니다.')) {
         localStorage.removeItem(STORAGE_KEY);
         state = createEmptyState();
         saveState();
@@ -1126,4 +1125,10 @@
     setInterval(renderAll, 60000);
   </script>
 </body>
-</html>
+</html>'''
+
+with open('index.html', 'w', encoding='utf-8') as f:
+    f.write(html_code)
+
+print("index.html created successfully.")
+
