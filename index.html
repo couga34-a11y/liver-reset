@@ -308,7 +308,7 @@
         <div id="weekdayChart" class="grid grid-cols-7 gap-2 items-end h-24 pt-2"></div>
       </div>
 
-      <p class="text-[11px] font-medium text-center text-sub">지난 날짜 수정은 장기 지표에만 반영되며, 현재 해독 타이머는 건드리지 않습니다.</p>
+      <p class="text-[11px] font-medium text-center text-sub">캘린더에서 최근 음주일을 수정하면 해독 타이머와 시뮬레이터가 자동으로 동기화됩니다.</p>
     </section>
 
     <!-- 4. 설정 탭 -->
@@ -532,6 +532,33 @@
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth();
     let editingDateStr = null;
+
+    // 캘린더(logs)와 실시간 해독 타이머(lastDrinkTimestamp) 스마트 동기화
+    function syncLastDrinkFromLogs() {
+      const drinkDates = Object.keys(state.logs)
+        .filter(ds => state.logs[ds] === 'drink')
+        .sort();
+
+      if (drinkDates.length === 0) {
+        state.lastDrinkTimestamp = null;
+        return;
+      }
+
+      const latestDateStr = drinkDates[drinkDates.length - 1];
+      const currentTsDateStr = state.lastDrinkTimestamp
+        ? toDateStr(new Date(state.lastDrinkTimestamp))
+        : null;
+
+      // 가장 최근 음주 날짜가 기존 타이머 날짜와 같으면 기존 시·분 유지
+      if (currentTsDateStr === latestDateStr) return;
+
+      // 오늘 날짜면 현재 시각으로, 과거 날짜(어제 등)를 새로 넣었으면 해당일 22:00 기준으로 설정
+      if (latestDateStr === toDateStr(new Date())) {
+        state.lastDrinkTimestamp = Date.now();
+      } else {
+        state.lastDrinkTimestamp = new Date(`${latestDateStr}T22:00:00`).getTime();
+      }
+    }
 
     function applyTheme() {
       const isLight = state.theme === 'light';
@@ -848,12 +875,14 @@
       if (!editingDateStr) return;
       state.logs[editingDateStr] = 'clean';
       delete state.drinkLevels[editingDateStr];
+      syncLastDrinkFromLogs();
       saveState(); calEditModal.classList.add('hidden'); renderAll();
     };
     document.getElementById('calEditUndecided').onclick = () => {
       if (!editingDateStr) return;
       delete state.logs[editingDateStr];
       delete state.drinkLevels[editingDateStr];
+      syncLastDrinkFromLogs();
       saveState(); calEditModal.classList.add('hidden'); renderAll();
     };
     document.querySelectorAll('.cal-edit-drink').forEach(btn => {
@@ -861,9 +890,7 @@
         if (!editingDateStr) return;
         state.logs[editingDateStr] = 'drink';
         state.drinkLevels[editingDateStr] = btn.dataset.lv;
-        if (editingDateStr === toDateStr(new Date())) {
-          state.lastDrinkTimestamp = Date.now();
-        }
+        syncLastDrinkFromLogs();
         saveState(); calEditModal.classList.add('hidden'); renderAll();
       };
     });
@@ -943,22 +970,35 @@
       const limit = state.monthlyLimit ?? 4;
       const remain = limit - mc.drink;
 
+      // 직전 음주 강도 확인 ('light' | 'normal' | 'heavy')
+      const lastDrinkDateStr = cur.hasDrinkTime ? toDateStr(new Date(state.lastDrinkTimestamp)) : null;
+      const lastDrinkLv = lastDrinkDateStr && state.drinkLevels ? (state.drinkLevels[lastDrinkDateStr] || 'normal') : 'normal';
+      const isLastLight = lastDrinkLv === 'light';
+
       const vBox = document.getElementById('simVerdictBox');
       const vLabel = document.getElementById('simVerdictLabel');
       const vDesc = document.getElementById('simVerdictDesc');
 
       const days = cur.hasDrinkTime ? cur.daysSince : 999;
-      if (days < 3 || cur.overall < 65 || remain <= 0) {
+
+      // 1) 월간 한도 초과, 회복 지수 65% 미만, 또는 '보통/과음' 후 3일 미만 -> 경고
+      if (remain <= 0 || cur.overall < 65 || (days < 3 && !isLastLight)) {
         vBox.className = 'rounded-xl p-3 border border-rose-500/45 bg-rose-500/12 tc-rose text-center space-y-1';
         vLabel.textContent = '🔴 경고';
         vDesc.textContent = remain <= 0
           ? '이번 달 음주 한도를 이미 채웠거나 초과했습니다.'
           : '해독·컨디션 회복 구간입니다. 추가 섭취 시 간 피로가 누적됩니다.';
-      } else if (days < 7 || cur.overall < 85) {
+      }
+      // 2) '가볍게(0.5배)' 후 3일 미만, 3~6일 경과, 또는 회복 지수 65~84% -> 주의
+      else if (days < 7 || cur.overall < 85) {
         vBox.className = 'rounded-xl p-3 border border-amber-500/45 bg-amber-500/12 tc-amber text-center space-y-1';
         vLabel.textContent = '🟡 주의';
-        vDesc.textContent = '회복 주기가 아직 진행 중입니다. 섭취 시 회복이 지연되므로 소량을 권장합니다.';
-      } else {
+        vDesc.textContent = (days < 3 && isLastLight)
+          ? '직전 음주가 가볍게(0.5배)였지만 연달아 마시면 회복이 지연됩니다. 소량을 권장합니다.'
+          : '회복 주기가 아직 진행 중입니다. 섭취 시 회복이 지연되므로 소량을 권장합니다.';
+      }
+      // 3) 7일 이상 경과 + 회복 지수 85% 이상 + 한도 여유 -> 허용
+      else {
         vBox.className = 'rounded-xl p-3 border border-emerald-500/45 bg-emerald-500/12 tc-emerald text-center space-y-1';
         vLabel.textContent = '🟢 허용';
         vDesc.textContent = '간·수면·컨디션이 기준치 이상 충분히 회복된 상태입니다.';
@@ -1024,6 +1064,7 @@
     document.getElementById('btnRecordCleanToday').onclick = () => {
       const todayStr = toDateStr(new Date());
       state.logs[todayStr] = 'clean'; delete state.drinkLevels[todayStr];
+      syncLastDrinkFromLogs();
       saveState(); renderAll();
     };
     document.getElementById('btnSaveMonthlyLimit').onclick = () => {
@@ -1072,7 +1113,8 @@
       e.target.value = '';
     };
     document.getElementById('btnResetAll').onclick = () => {
-      if (confirm('정말 모든 기록을 삭제할까요?\n삭제된 날짜는 금주가 아닌 "미기록" 상태로 초기화됩니다.')) {
+      if (confirm('정말 모든 기록을 삭제할까요?
+삭제된 날짜는 금주가 아닌 "미기록" 상태로 초기화됩니다.')) {
         localStorage.removeItem(STORAGE_KEY);
         state = createEmptyState();
         saveState();
