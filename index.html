@@ -12,26 +12,38 @@
   <style>
     :root {
       --bg-main: #0f172a;
-      --bg-card: rgba(30, 41, 59, 0.72);
-      --border-card: rgba(148, 163, 184, 0.16);
+      --bg-card: rgba(30, 41, 59, 0.85);
+      --border-card: rgba(148, 163, 184, 0.22);
       --text-main: #f8fafc;
-      --text-sub: #94a3b8;
-      --bg-sub: rgba(15, 23, 42, 0.65);
-      --nav-bg: rgba(15, 23, 42, 0.88);
+      --text-sub: #cbd5e1;
+      --bg-sub: rgba(15, 23, 42, 0.78);
+      --nav-bg: rgba(15, 23, 42, 0.94);
+
+      --c-emerald: #34d399;
+      --c-amber: #fbbf24;
+      --c-rose: #fb7185;
+      --c-sky: #38bdf8;
+      --c-indigo: #a5b4fc;
     }
     body.light-mode {
-      --bg-main: #f1f5f9;
-      --bg-card: rgba(255, 255, 255, 0.92);
-      --border-card: rgba(15, 23, 42, 0.08);
+      --bg-main: #eef2f6;
+      --bg-card: #ffffff;
+      --border-card: rgba(15, 23, 42, 0.14);
       --text-main: #0f172a;
-      --text-sub: #64748b;
-      --bg-sub: #f8fafc;
-      --nav-bg: rgba(255, 255, 255, 0.92);
+      --text-sub: #334155;
+      --bg-sub: #f1f5f9;
+      --nav-bg: rgba(255, 255, 255, 0.96);
+
+      --c-emerald: #047857;
+      --c-amber: #b45309;
+      --c-rose: #be123c;
+      --c-sky: #0369a1;
+      --c-indigo: #4338ca;
     }
     body {
       background-color: var(--bg-main);
-      background-image: radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.12), transparent 40%),
-                        radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.10), transparent 38%);
+      background-image: radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.10), transparent 40%),
+                        radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.08), transparent 38%);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       -webkit-tap-highlight-color: transparent;
@@ -52,20 +64,28 @@
       border: 1px solid var(--border-card);
       backdrop-filter: blur(12px);
       border-radius: 1.25rem;
-      box-shadow: 0 6px 24px -12px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 18px -10px rgba(0, 0, 0, 0.2);
     }
     .sub-box {
       background: var(--bg-sub);
       border: 1px solid var(--border-card);
       border-radius: 0.9rem;
+      color: var(--text-main);
     }
     .text-sub { color: var(--text-sub); }
+    .tc-emerald { color: var(--c-emerald); }
+    .tc-amber { color: var(--c-amber); }
+    .tc-rose { color: var(--c-rose); }
+    .tc-sky { color: var(--c-sky); }
+    .tc-indigo { color: var(--c-indigo); }
+
     .nav-bar {
       background: var(--nav-bg);
       border-top: 1px solid var(--border-card);
       backdrop-filter: blur(14px);
     }
-    .nav-btn.active { color: #10b981; }
+    .nav-btn { color: var(--text-sub); }
+    .nav-btn.active { color: var(--c-emerald); font-weight: 700; }
     .pb-safe { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
   </style>
 </head>
@@ -74,18 +94,18 @@
   <!-- 상단 헤더 -->
   <header class="sticky top-0 z-30 nav-bar border-t-0 border-b px-4 py-3 flex items-center justify-between">
     <div class="flex items-center gap-2.5">
-      <div id="headerIconBg" class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-teal-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-500">
+      <div id="headerIconBg" class="w-9 h-9 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center tc-emerald">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c4 3 7 7 7 11a7 7 0 11-14 0c0-4 3-8 7-11z" />
         </svg>
       </div>
       <div>
         <h1 class="text-base font-bold leading-tight tracking-tight">리버 리셋</h1>
-        <p class="text-[11px] text-sub leading-tight">Liver Reset</p>
+        <p class="text-[11px] text-sub font-medium leading-tight">Liver Reset</p>
       </div>
     </div>
     <div class="flex items-center gap-2">
-      <span id="headerStatusBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
+      <span id="headerStatusBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 tc-emerald border border-emerald-500/35">
         금주 유지 중
       </span>
       <button id="btnToggleTheme" class="w-8 h-8 rounded-xl sub-box flex items-center justify-center text-sm" title="다크/라이트 모드 전환">
@@ -100,56 +120,56 @@
     <!-- 1. 대시보드 탭 -->
     <section id="tab-dashboard" class="tab-content active space-y-4">
       <div class="card p-6 flex flex-col items-center text-center relative overflow-hidden">
-        <p id="dashStatusTitle" class="text-sm font-bold text-emerald-500 mb-4">해독 완료 · 금주 유지 중</p>
+        <p id="dashStatusTitle" class="text-sm font-bold tc-emerald mb-4">해독 완료 · 금주 유지 중</p>
 
         <div class="relative w-52 h-52 flex items-center justify-center">
           <svg class="w-full h-full" viewBox="0 0 200 200">
-            <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="14"></circle>
+            <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="14"></circle>
             <circle id="detoxRing" class="progress-ring-circle" cx="100" cy="100" r="84" fill="none" stroke="#10b981" stroke-width="14" stroke-linecap="round"></circle>
           </svg>
           <div class="absolute inset-0 flex flex-col items-center justify-center">
             <span id="detoxPercentText" class="text-4xl font-extrabold tracking-tight tabular-nums">100%</span>
-            <span id="detoxSubLabel" class="text-xs text-sub mt-1">해독 완료</span>
+            <span id="detoxSubLabel" class="text-xs font-semibold text-sub mt-1">해독 완료</span>
           </div>
         </div>
 
-        <p id="dashTimerText" class="text-sm font-semibold mt-4 tabular-nums">기록 대기 중</p>
-        <p id="dashLastDrinkText" class="text-[11px] text-sub mt-1">최근 음주 기록 없음</p>
+        <p id="dashTimerText" class="text-sm font-bold mt-4 tabular-nums">기록 대기 중</p>
+        <p id="dashLastDrinkText" class="text-[11px] font-medium text-sub mt-1">최근 음주 기록 없음</p>
 
-        <div id="dashWorkoutBadge" class="mt-4 w-full py-2.5 px-3 rounded-xl bg-emerald-500/12 border border-emerald-500/25 text-xs font-semibold text-emerald-500">
+        <div id="dashWorkoutBadge" class="mt-4 w-full py-2.5 px-3 rounded-xl bg-emerald-500/12 border border-emerald-500/35 text-xs font-bold tc-emerald">
           🏋️ 오늘 운동 가이드: 고중량 · 스텝밀 고강도 OK
         </div>
       </div>
 
-      <div id="detoxChecklistCard" class="card p-4 space-y-2.5 hidden border-amber-500/30">
+      <div id="detoxChecklistCard" class="card p-4 space-y-2.5 hidden border-amber-500/40">
         <div class="flex items-center justify-between">
-          <h3 class="text-xs font-bold text-amber-500">💧 회복 부스터 체크리스트</h3>
-          <span class="text-[10px] text-amber-500/80">체크당 컨디션 +2% (3일간 유지)</span>
+          <h3 class="text-xs font-bold tc-amber">💧 회복 부스터 체크리스트</h3>
+          <span class="text-[10px] font-semibold tc-amber">체크당 컨디션 +2% (3일간 유지)</span>
         </div>
         <div id="detoxChecklistItems" class="grid grid-cols-1 gap-1.5 text-xs"></div>
       </div>
 
       <div class="grid grid-cols-2 gap-3">
         <div class="card p-4">
-          <p class="text-[11px] text-sub">신체 회복 지수</p>
-          <p id="dashOverallScore" class="text-2xl font-extrabold text-emerald-500 mt-1 tabular-nums">--%</p>
+          <p class="text-[11px] font-semibold text-sub">신체 회복 지수</p>
+          <p id="dashOverallScore" class="text-2xl font-extrabold tc-emerald mt-1 tabular-nums">--%</p>
         </div>
         <div class="card p-4">
-          <p class="text-[11px] text-sub">이번 달 음주 목표</p>
+          <p class="text-[11px] font-semibold text-sub">이번 달 음주 목표</p>
           <p id="dashMonthGoal" class="text-xl font-extrabold mt-1.5 tabular-nums">0 / 4회</p>
         </div>
       </div>
 
       <div class="grid grid-cols-2 gap-3">
-        <button id="btnRecordDrinkNow" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-amber-500/20 active:scale-[0.98] transition">
+        <button id="btnRecordDrinkNow" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-600 to-orange-600 hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-amber-600/20 active:scale-[0.98] transition">
           오늘 음주 기록
         </button>
-        <button id="btnRecordCleanToday" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition">
+        <button id="btnRecordCleanToday" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 active:scale-[0.98] transition">
           오늘 금주 체크
         </button>
       </div>
 
-      <button id="btnOpenSimulator" class="w-full py-3 rounded-2xl card hover:opacity-90 font-semibold text-xs flex items-center justify-center gap-1.5 active:scale-[0.99] transition">
+      <button id="btnOpenSimulator" class="w-full py-3 rounded-2xl card hover:opacity-90 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.99] transition">
         <span>🤔 오늘 마실까 말까? 미리 시뮬레이션</span>
       </button>
     </section>
@@ -159,85 +179,85 @@
       <div class="card p-5 flex items-center justify-between">
         <div>
           <h2 class="text-lg font-bold">회복 리포트</h2>
-          <p class="text-xs text-sub mt-0.5">5대 영역별 독립 회복 현황</p>
+          <p class="text-xs font-medium text-sub mt-0.5">5대 영역별 독립 회복 현황</p>
         </div>
         <div class="text-right">
-          <p class="text-[10px] text-sub">신체 회복 지수</p>
-          <p id="reportOverallScore" class="text-2xl font-extrabold text-emerald-500 tabular-nums">--%</p>
+          <p class="text-[10px] font-semibold text-sub">신체 회복 지수</p>
+          <p id="reportOverallScore" class="text-2xl font-extrabold tc-emerald tabular-nums">--%</p>
         </div>
       </div>
 
-      <div class="card p-4 space-y-3 border-emerald-500/25">
+      <div class="card p-4 space-y-3 border-emerald-500/35">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-emerald-500">💪 운동 · 대사 실시간 상태</span>
-          <span id="workoutStatusTag" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">고강도 가능</span>
+          <span class="text-xs font-bold tc-emerald">💪 운동 · 대사 실시간 상태</span>
+          <span id="workoutStatusTag" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 tc-emerald border border-emerald-500/30">고강도 가능</span>
         </div>
         <div class="grid grid-cols-2 gap-2.5 text-xs">
           <div class="sub-box p-2.5">
-            <p class="text-[10px] text-sub">근단백질 합성 (MPS)</p>
-            <p id="mpsStatus" class="font-bold text-emerald-500 mt-0.5">정상 100%</p>
+            <p class="text-[10px] font-semibold text-sub">근단백질 합성 (MPS)</p>
+            <p id="mpsStatus" class="font-bold tc-emerald mt-0.5">정상 100%</p>
           </div>
           <div class="sub-box p-2.5">
-            <p class="text-[10px] text-sub">지방 연소 효율</p>
-            <p id="fatBurnStatus" class="font-bold text-emerald-500 mt-0.5">정상 연소 중</p>
+            <p class="text-[10px] font-semibold text-sub">지방 연소 효율</p>
+            <p id="fatBurnStatus" class="font-bold tc-emerald mt-0.5">정상 연소 중</p>
           </div>
         </div>
-        <p id="workoutAdviceText" class="text-[11px] text-sub leading-relaxed"></p>
+        <p id="workoutAdviceText" class="text-[11px] font-medium text-sub leading-relaxed"></p>
       </div>
 
       <div class="card p-4 space-y-2.5">
         <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2"><span>🔋</span><span class="font-semibold text-sm">컨디션 회복</span></div>
-          <span id="scoreCondition" class="font-bold text-sm text-sky-500 tabular-nums">0%</span>
+          <div class="flex items-center gap-2"><span>🔋</span><span class="font-bold text-sm">컨디션 회복</span></div>
+          <span id="scoreCondition" class="font-extrabold text-sm tc-sky tabular-nums">0%</span>
         </div>
-        <div class="w-full h-2.5 bg-slate-500/20 rounded-full overflow-hidden">
-          <div id="barCondition" class="bar-fill h-full bg-gradient-to-r from-sky-400 to-cyan-400 rounded-full" style="width: 0%"></div>
+        <div class="w-full h-2.5 bg-slate-500/25 rounded-full overflow-hidden">
+          <div id="barCondition" class="bar-fill h-full bg-gradient-to-r from-sky-500 to-cyan-500 rounded-full" style="width: 0%"></div>
         </div>
-        <p id="descCondition" class="text-[11px] text-sub leading-relaxed"></p>
+        <p id="descCondition" class="text-[11px] font-medium text-sub leading-relaxed"></p>
       </div>
 
       <div class="card p-4 space-y-2.5">
         <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2"><span>🌙</span><span class="font-semibold text-sm">수면 질 회복</span></div>
-          <span id="scoreSleep" class="font-bold text-sm text-indigo-400 tabular-nums">0%</span>
+          <div class="flex items-center gap-2"><span>🌙</span><span class="font-bold text-sm">수면 질 회복</span></div>
+          <span id="scoreSleep" class="font-extrabold text-sm tc-indigo tabular-nums">0%</span>
         </div>
-        <div class="w-full h-2.5 bg-slate-500/20 rounded-full overflow-hidden">
-          <div id="barSleep" class="bar-fill h-full bg-gradient-to-r from-indigo-500 to-violet-400 rounded-full" style="width: 0%"></div>
+        <div class="w-full h-2.5 bg-slate-500/25 rounded-full overflow-hidden">
+          <div id="barSleep" class="bar-fill h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full" style="width: 0%"></div>
         </div>
-        <p id="descSleep" class="text-[11px] text-sub leading-relaxed"></p>
+        <p id="descSleep" class="text-[11px] font-medium text-sub leading-relaxed"></p>
       </div>
 
       <div class="card p-4 space-y-2.5">
         <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2"><span>💗</span><span class="font-semibold text-sm">심혈관 부담 감소</span></div>
-          <span id="scoreCardio" class="font-bold text-sm text-rose-400 tabular-nums">0%</span>
+          <div class="flex items-center gap-2"><span>💗</span><span class="font-bold text-sm">심혈관 부담 감소</span></div>
+          <span id="scoreCardio" class="font-extrabold text-sm tc-rose tabular-nums">0%</span>
         </div>
-        <div class="w-full h-2.5 bg-slate-500/20 rounded-full overflow-hidden">
-          <div id="barCardio" class="bar-fill h-full bg-gradient-to-r from-rose-500 to-pink-400 rounded-full" style="width: 0%"></div>
+        <div class="w-full h-2.5 bg-slate-500/25 rounded-full overflow-hidden">
+          <div id="barCardio" class="bar-fill h-full bg-gradient-to-r from-rose-500 to-pink-500 rounded-full" style="width: 0%"></div>
         </div>
-        <p id="descCardio" class="text-[11px] text-sub leading-relaxed"></p>
+        <p id="descCardio" class="text-[11px] font-medium text-sub leading-relaxed"></p>
       </div>
 
       <div class="card p-4 space-y-2.5">
         <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2"><span>⚡</span><span class="font-semibold text-sm">대사 · 체중 관리</span></div>
-          <span id="scoreMeta" class="font-bold text-sm text-amber-500 tabular-nums">0%</span>
+          <div class="flex items-center gap-2"><span>⚡</span><span class="font-bold text-sm">대사 · 체중 관리</span></div>
+          <span id="scoreMeta" class="font-extrabold text-sm tc-amber tabular-nums">0%</span>
         </div>
-        <div class="w-full h-2.5 bg-slate-500/20 rounded-full overflow-hidden">
-          <div id="barMeta" class="bar-fill h-full bg-gradient-to-r from-amber-400 to-orange-400 rounded-full" style="width: 0%"></div>
+        <div class="w-full h-2.5 bg-slate-500/25 rounded-full overflow-hidden">
+          <div id="barMeta" class="bar-fill h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full" style="width: 0%"></div>
         </div>
-        <p id="descMeta" class="text-[11px] text-sub leading-relaxed"></p>
+        <p id="descMeta" class="text-[11px] font-medium text-sub leading-relaxed"></p>
       </div>
 
       <div class="card p-4 space-y-2.5">
         <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2"><span>🫀</span><span class="font-semibold text-sm">간 회복도</span></div>
-          <span id="scoreLiver" class="font-bold text-sm text-emerald-500 tabular-nums">0%</span>
+          <div class="flex items-center gap-2"><span>🫀</span><span class="font-bold text-sm">간 회복도</span></div>
+          <span id="scoreLiver" class="font-extrabold text-sm tc-emerald tabular-nums">0%</span>
         </div>
-        <div class="w-full h-2.5 bg-slate-500/20 rounded-full overflow-hidden">
-          <div id="barLiver" class="bar-fill h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" style="width: 0%"></div>
+        <div class="w-full h-2.5 bg-slate-500/25 rounded-full overflow-hidden">
+          <div id="barLiver" class="bar-fill h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full" style="width: 0%"></div>
         </div>
-        <p id="descLiver" class="text-[11px] text-sub leading-relaxed"></p>
+        <p id="descLiver" class="text-[11px] font-medium text-sub leading-relaxed"></p>
       </div>
     </section>
 
@@ -245,36 +265,36 @@
     <section id="tab-calendar" class="tab-content space-y-3">
       <div class="card p-4 space-y-4">
         <div class="flex items-center justify-between">
-          <button id="calPrev" class="w-9 h-9 rounded-xl sub-box flex items-center justify-center text-lg">‹</button>
+          <button id="calPrev" class="w-9 h-9 rounded-xl sub-box flex items-center justify-center text-lg font-bold">‹</button>
           <h2 id="calTitle" class="text-base font-bold">2026년 12월</h2>
-          <button id="calNext" class="w-9 h-9 rounded-xl sub-box flex items-center justify-center text-lg">›</button>
+          <button id="calNext" class="w-9 h-9 rounded-xl sub-box flex items-center justify-center text-lg font-bold">›</button>
         </div>
 
         <div class="grid grid-cols-3 gap-2">
-          <div class="rounded-xl bg-emerald-500/12 border border-emerald-500/25 py-2 px-2 text-center">
-            <span class="text-[10px] text-emerald-500 block">금주</span>
-            <span id="calCleanCount" class="text-base font-bold text-emerald-500 tabular-nums">0일</span>
+          <div class="rounded-xl bg-emerald-500/12 border border-emerald-500/35 py-2 px-2 text-center">
+            <span class="text-[10px] font-bold tc-emerald block">금주</span>
+            <span id="calCleanCount" class="text-base font-extrabold tc-emerald tabular-nums">0일</span>
           </div>
-          <div class="rounded-xl bg-amber-500/12 border border-amber-500/25 py-2 px-2 text-center">
-            <span class="text-[10px] text-amber-500 block">음주</span>
-            <span id="calDrinkCount" class="text-base font-bold text-amber-500 tabular-nums">0일</span>
+          <div class="rounded-xl bg-amber-500/12 border border-amber-500/35 py-2 px-2 text-center">
+            <span class="text-[10px] font-bold tc-amber block">음주</span>
+            <span id="calDrinkCount" class="text-base font-extrabold tc-amber tabular-nums">0일</span>
           </div>
-          <div class="rounded-xl bg-sky-500/12 border border-sky-500/25 py-2 px-2 text-center">
-            <span class="text-[10px] text-sky-500 block">월간 한도</span>
-            <span id="calGoalRemain" class="text-base font-bold text-sky-500 tabular-nums">4회 남음</span>
+          <div class="rounded-xl bg-sky-500/12 border border-sky-500/35 py-2 px-2 text-center">
+            <span class="text-[10px] font-bold tc-sky block">월간 한도</span>
+            <span id="calGoalRemain" class="text-base font-extrabold tc-sky tabular-nums">4회 남음</span>
           </div>
         </div>
 
-        <div class="grid grid-cols-7 text-center text-[11px] text-sub font-semibold">
-          <span class="text-rose-400">일</span>
+        <div class="grid grid-cols-7 text-center text-[11px] text-sub font-bold">
+          <span class="tc-rose">일</span>
           <span>월</span><span>화</span><span>수</span><span>목</span><span>금</span>
-          <span class="text-sky-400">토</span>
+          <span class="tc-sky">토</span>
         </div>
 
         <div id="calGrid" class="grid grid-cols-7 gap-1.5"></div>
 
-        <div class="flex items-center justify-center gap-4 pt-2 border-t border-slate-500/20 text-[11px] text-sub">
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>금주</span>
+        <div class="flex items-center justify-center gap-4 pt-2 border-t border-slate-500/20 text-[11px] font-semibold text-sub">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>금주</span>
           <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>음주</span>
           <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>미기록</span>
         </div>
@@ -283,12 +303,12 @@
       <div class="card p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-xs font-bold">📊 최근 8주 요일별 음주 패턴</h3>
-          <span class="text-[10px] text-sub">회식/주말 빈도</span>
+          <span class="text-[10px] font-medium text-sub">회식/주말 빈도</span>
         </div>
         <div id="weekdayChart" class="grid grid-cols-7 gap-2 items-end h-24 pt-2"></div>
       </div>
 
-      <p class="text-[11px] text-center text-sub">지난 날짜 수정은 장기 지표에만 반영되며, 현재 해독 타이머는 건드리지 않습니다.</p>
+      <p class="text-[11px] font-medium text-center text-sub">지난 날짜 수정은 장기 지표에만 반영되며, 현재 해독 타이머는 건드리지 않습니다.</p>
     </section>
 
     <!-- 4. 설정 탭 -->
@@ -296,24 +316,24 @@
       <div class="card p-4 space-y-3">
         <h3 class="font-bold text-sm">월간 음주 목표 횟수</h3>
         <div class="flex items-center gap-2">
-          <input id="inputMonthlyLimit" type="number" min="0" max="31" class="flex-1 sub-box px-3 py-2.5 text-sm outline-none" />
-          <button id="btnSaveMonthlyLimit" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-semibold text-sm">저장</button>
+          <input id="inputMonthlyLimit" type="number" min="0" max="31" class="flex-1 sub-box px-3 py-2.5 text-sm font-semibold outline-none" />
+          <button id="btnSaveMonthlyLimit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">저장</button>
         </div>
       </div>
 
       <div class="card p-4 space-y-3">
         <h3 class="font-bold text-sm">체중 설정 (알코올 분해 계산용)</h3>
         <div class="flex items-center gap-2">
-          <input id="inputWeightKg" type="number" min="35" max="150" class="flex-1 sub-box px-3 py-2.5 text-sm outline-none" />
-          <span class="text-xs text-sub">kg</span>
-          <button id="btnSaveWeight" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-semibold text-sm">저장</button>
+          <input id="inputWeightKg" type="number" min="35" max="150" class="flex-1 sub-box px-3 py-2.5 text-sm font-semibold outline-none" />
+          <span class="text-xs font-bold text-sub">kg</span>
+          <button id="btnSaveWeight" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">저장</button>
         </div>
       </div>
 
       <div class="card p-4 space-y-3">
         <h3 class="font-bold text-sm">최근 음주(해독 시작) 일시 직접 설정</h3>
-        <input id="manualDateTime" type="datetime-local" class="w-full sub-box px-3 py-2.5 text-sm outline-none" />
-        <button id="btnApplyManualTime" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-semibold text-sm transition">
+        <input id="manualDateTime" type="datetime-local" class="w-full sub-box px-3 py-2.5 text-sm font-semibold outline-none" />
+        <button id="btnApplyManualTime" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
           이 시점 기준으로 적용
         </button>
       </div>
@@ -321,8 +341,8 @@
       <div class="card p-4 space-y-3">
         <h3 class="font-bold text-sm">데이터 백업 및 복구</h3>
         <div class="grid grid-cols-2 gap-2.5">
-          <button id="btnExportJson" class="py-2.5 rounded-xl sub-box text-sm font-semibold">백업 내보내기</button>
-          <label class="py-2.5 rounded-xl sub-box text-sm font-semibold text-center cursor-pointer">
+          <button id="btnExportJson" class="py-2.5 rounded-xl sub-box text-sm font-bold">백업 내보내기</button>
+          <label class="py-2.5 rounded-xl sub-box text-sm font-bold text-center cursor-pointer">
             백업 불러오기
             <input id="inputImportJson" type="file" accept=".json" class="hidden" />
           </label>
@@ -330,8 +350,8 @@
       </div>
 
       <div class="card p-4 space-y-2.5">
-        <h3 class="font-bold text-sm text-rose-500">전체 데이터 초기화</h3>
-        <button id="btnResetAll" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-500 font-semibold text-sm">
+        <h3 class="font-bold text-sm tc-rose">전체 데이터 초기화</h3>
+        <button id="btnResetAll" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 tc-rose font-bold text-sm">
           기록 전체 삭제 (미기록으로 초기화)
         </button>
       </div>
@@ -341,68 +361,43 @@
   <!-- 하단 내비게이션 -->
   <nav class="fixed bottom-0 inset-x-0 nav-bar pb-safe z-30">
     <div class="max-w-md mx-auto grid grid-cols-4 h-16">
-      <button class="nav-btn active flex flex-col items-center justify-center gap-1 text-sub" data-tab="dashboard">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
-        <span class="text-[11px] font-medium">대시보드</span>
+      <button class="nav-btn active flex flex-col items-center justify-center gap-1" data-tab="dashboard">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+        <span class="text-[11px]">대시보드</span>
       </button>
-      <button class="nav-btn flex flex-col items-center justify-center gap-1 text-sub" data-tab="report">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19V5m6 14V9m6 10v-6m4 6H2"/></svg>
-        <span class="text-[11px] font-medium">회복 리포트</span>
+      <button class="nav-btn flex flex-col items-center justify-center gap-1" data-tab="report">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19V5m6 14V9m6 10v-6m4 6H2"/></svg>
+        <span class="text-[11px]">회복 리포트</span>
       </button>
-      <button class="nav-btn flex flex-col items-center justify-center gap-1 text-sub" data-tab="calendar">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18"/></svg>
-        <span class="text-[11px] font-medium">캘린더</span>
+      <button class="nav-btn flex flex-col items-center justify-center gap-1" data-tab="calendar">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18"/></svg>
+        <span class="text-[11px]">캘린더</span>
       </button>
-      <button class="nav-btn flex flex-col items-center justify-center gap-1 text-sub" data-tab="settings">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-        <span class="text-[11px] font-medium">설정</span>
+      <button class="nav-btn flex flex-col items-center justify-center gap-1" data-tab="settings">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span class="text-[11px]">설정</span>
       </button>
     </div>
   </nav>
 
-  <!-- 음주 강도 & 주종별 해독 시간 계산기 모달 -->
+  <!-- 음주 강도 & 6종 주종별(잔/반병/병) 해독 시간 계산기 모달 -->
   <div id="drinkModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="card w-full max-w-xs p-5 space-y-3">
-      <h3 class="text-base font-bold text-center">오늘 음주 기록 & 해독 계산</h3>
-      <div class="space-y-2 text-xs">
-        <div class="sub-box px-3 py-2 space-y-2">
-          <div class="flex items-center justify-between">
-            <span>소주(새로, 16도 / 잔)</span>
-            <div class="flex items-center gap-2">
-              <button type="button" class="calc-minus w-7 h-7 rounded-lg bg-slate-500/20 font-bold" data-type="soju">-</button>
-              <span id="cntSoju" class="w-5 text-center font-bold">0</span>
-              <button type="button" class="calc-plus w-7 h-7 rounded-lg bg-slate-500/20 font-bold" data-type="soju">+</button>
-            </div>
-          </div>
-          <div class="flex gap-1.5">
-            <button type="button" id="btnSojuHalf" class="flex-1 py-1 rounded-lg bg-emerald-500/15 text-emerald-500 text-[10px] font-semibold">+0.5병(4잔)</button>
-            <button type="button" id="btnSojuOne" class="flex-1 py-1 rounded-lg bg-amber-500/15 text-amber-500 text-[10px] font-semibold">+1병(7.5잔)</button>
-          </div>
-        </div>
-        <div class="flex items-center justify-between sub-box px-3 py-2">
-          <span>연태고량주(34도 / 잔)</span>
-          <div class="flex items-center gap-2">
-            <button type="button" class="calc-minus w-7 h-7 rounded-lg bg-slate-500/20 font-bold" data-type="kaoliang">-</button>
-            <span id="cntKaoliang" class="w-5 text-center font-bold">0</span>
-            <button type="button" class="calc-plus w-7 h-7 rounded-lg bg-slate-500/20 font-bold" data-type="kaoliang">+</button>
-          </div>
-        </div>
-        <div class="flex items-center justify-between sub-box px-3 py-2">
-          <span>맥주(4.5도 / 355ml)</span>
-          <div class="flex items-center gap-2">
-            <button type="button" class="calc-minus w-7 h-7 rounded-lg bg-slate-500/20 font-bold" data-type="beer">-</button>
-            <span id="cntBeer" class="w-5 text-center font-bold">0</span>
-            <button type="button" class="calc-plus w-7 h-7 rounded-lg bg-slate-500/20 font-bold" data-type="beer">+</button>
-          </div>
-        </div>
+    <div class="card w-full max-w-xs p-5 space-y-3 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold">오늘 음주 기록 & 해독 계산</h3>
+        <button type="button" id="btnResetCalc" class="text-[11px] font-bold text-sub underline">초기화</button>
       </div>
-      <div class="rounded-xl bg-amber-500/12 border border-amber-500/25 p-3 text-center space-y-0.5">
-        <p class="text-[11px] text-amber-500/80">예상 해독 시간 (체중 <span id="bacWeightLabel">59</span>kg 기준)</p>
-        <p id="bacResultText" class="text-sm font-bold text-amber-500">기본 24시간 · 보통(1.0배)</p>
+
+      <div id="drinkCalcList" class="space-y-2 text-xs font-semibold overflow-y-auto pr-1 flex-1"></div>
+
+      <div class="rounded-xl bg-amber-500/12 border border-amber-500/35 p-3 text-center space-y-0.5 shrink-0">
+        <p class="text-[11px] font-semibold tc-amber">예상 해독 시간 (체중 <span id="bacWeightLabel">59</span>kg 기준)</p>
+        <p id="bacResultText" class="text-sm font-extrabold tc-amber">기본 24시간 · 보통(1.0배)</p>
       </div>
-      <div class="grid grid-cols-2 gap-2 pt-1">
-        <button id="btnCloseDrinkModal" class="py-2.5 rounded-xl sub-box text-sm font-semibold">취소</button>
-        <button id="btnConfirmDrink" class="py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-white text-sm font-semibold">기록 저장</button>
+
+      <div class="grid grid-cols-2 gap-2 pt-1 shrink-0">
+        <button id="btnCloseDrinkModal" class="py-2.5 rounded-xl sub-box text-sm font-bold">취소</button>
+        <button id="btnConfirmDrink" class="py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-bold">기록 저장</button>
       </div>
     </div>
   </div>
@@ -412,18 +407,18 @@
     <div class="card w-full max-w-xs p-5 space-y-3 text-center">
       <h3 id="calEditTitle" class="text-base font-bold">날짜 기록 수정</h3>
       <div class="grid grid-cols-2 gap-2">
-        <button id="calEditClean" class="py-2.5 rounded-xl bg-emerald-500 text-white font-semibold text-xs">금주</button>
-        <button id="calEditUndecided" class="py-2.5 rounded-xl sub-box font-semibold text-xs">미기록(지우기)</button>
+        <button id="calEditClean" class="py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs">금주</button>
+        <button id="calEditUndecided" class="py-2.5 rounded-xl sub-box font-bold text-xs">미기록(지우기)</button>
       </div>
       <div class="pt-1 border-t border-slate-500/20 space-y-1.5">
-        <p class="text-[11px] text-sub">음주 강도 선택</p>
+        <p class="text-[11px] font-semibold text-sub">음주 강도 선택</p>
         <div class="grid grid-cols-3 gap-1.5 text-xs">
-          <button data-lv="light" class="cal-edit-drink py-2 rounded-xl bg-sky-500/15 text-sky-500 font-semibold">가볍게</button>
-          <button data-lv="normal" class="cal-edit-drink py-2 rounded-xl bg-amber-500/15 text-amber-500 font-semibold">보통</button>
-          <button data-lv="heavy" class="cal-edit-drink py-2 rounded-xl bg-rose-500/15 text-rose-500 font-semibold">과음</button>
+          <button data-lv="light" class="cal-edit-drink py-2 rounded-xl bg-sky-500/15 tc-sky border border-sky-500/35 font-bold">가볍게</button>
+          <button data-lv="normal" class="cal-edit-drink py-2 rounded-xl bg-amber-500/15 tc-amber border border-amber-500/35 font-bold">보통</button>
+          <button data-lv="heavy" class="cal-edit-drink py-2 rounded-xl bg-rose-500/15 tc-rose border border-rose-500/35 font-bold">과음</button>
         </div>
       </div>
-      <button id="btnCloseCalEdit" class="text-xs text-sub underline">닫기</button>
+      <button id="btnCloseCalEdit" class="text-xs font-semibold text-sub underline">닫기</button>
     </div>
   </div>
 
@@ -432,19 +427,18 @@
     <div class="card w-full max-w-xs p-5 space-y-3">
       <h3 class="text-base font-bold text-center">🤔 오늘 마시면 어떻게 될까?</h3>
 
-      <!-- 허용 / 주의 / 경고 판정 배지 (시뮬레이터 내부 전용) -->
       <div id="simVerdictBox" class="rounded-xl p-3 border text-center space-y-1">
         <p id="simVerdictLabel" class="text-sm font-extrabold">허용</p>
-        <p id="simVerdictDesc" class="text-[11px] leading-relaxed opacity-90"></p>
+        <p id="simVerdictDesc" class="text-[11px] font-semibold leading-relaxed"></p>
       </div>
 
-      <div class="flex gap-1.5 text-xs">
+      <div class="flex gap-1.5 text-xs font-bold">
         <button data-sim="light" class="sim-lv flex-1 py-1.5 rounded-lg sub-box">가볍게</button>
-        <button data-sim="normal" class="sim-lv flex-1 py-1.5 rounded-lg bg-amber-500/20 text-amber-500 border border-amber-500/40 font-semibold">보통</button>
+        <button data-sim="normal" class="sim-lv flex-1 py-1.5 rounded-lg bg-amber-500/20 tc-amber border border-amber-500/45">보통</button>
         <button data-sim="heavy" class="sim-lv flex-1 py-1.5 rounded-lg sub-box">과음</button>
       </div>
-      <div id="simBody" class="space-y-2 text-xs sub-box p-3"></div>
-      <button id="btnCloseSimModal" class="w-full py-2.5 rounded-xl sub-box text-sm font-semibold">닫기</button>
+      <div id="simBody" class="space-y-2 text-xs font-semibold sub-box p-3"></div>
+      <button id="btnCloseSimModal" class="w-full py-2.5 rounded-xl sub-box text-sm font-bold">닫기</button>
     </div>
   </div>
 
@@ -475,6 +469,18 @@
       { id: 'supp', label: '오메가3 · 마그네슘 챙기기' },
       { id: 'rest', label: '충분한 수면 / 가벼운 산책' }
     ];
+
+    // 6가지 주종 정의 (도수, 잔/반병/병 ml 기준)
+    const DRINK_TYPES = [
+      { key: 'soju', name: '소주 (16°)', abv: 0.16, glassMl: 50, halfMl: 180, bottleMl: 360 },
+      { key: 'beer', name: '맥주 (4.5°)', abv: 0.045, glassMl: 200, halfMl: 250, bottleMl: 500 },
+      { key: 'wine', name: '와인 (13°)', abv: 0.13, glassMl: 150, halfMl: 375, bottleMl: 750 },
+      { key: 'sake', name: '사케 (15°)', abv: 0.15, glassMl: 50, halfMl: 360, bottleMl: 720 },
+      { key: 'somaek', name: '소맥 (8°)', abv: 0.08, glassMl: 200, halfMl: 250, bottleMl: 500 },
+      { key: 'highball', name: '하이볼 (7°)', abv: 0.07, glassMl: 300, halfMl: 350, bottleMl: 700 }
+    ];
+
+    const drinkMl = { soju: 0, beer: 0, wine: 0, sake: 0, somaek: 0, highball: 0 };
 
     function toDateStr(date) {
       const y = date.getFullYear();
@@ -531,7 +537,7 @@
       const isLight = state.theme === 'light';
       document.body.classList.toggle('light-mode', isLight);
       document.getElementById('btnToggleTheme').textContent = isLight ? '🌙' : '☀️';
-      document.querySelector('meta[name="theme-color"]').content = isLight ? '#f1f5f9' : '#0f172a';
+      document.querySelector('meta[name="theme-color"]').content = isLight ? '#eef2f6' : '#0f172a';
     }
 
     document.getElementById('btnToggleTheme').onclick = () => {
@@ -654,7 +660,7 @@
       CHECKLIST_ITEMS.forEach(item => {
         const checked = done.includes(item.id);
         const btn = document.createElement('button');
-        btn.className = `flex items-center gap-2 px-3 py-2 rounded-xl border text-left transition ${checked ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-500 font-semibold' : 'sub-box'}`;
+        btn.className = `flex items-center gap-2 px-3 py-2 rounded-xl border text-left transition font-semibold ${checked ? 'bg-emerald-500/15 border-emerald-500/40 tc-emerald' : 'sub-box'}`;
         btn.innerHTML = `<span>${checked ? '✅' : '⬜'}</span><span>${item.label}</span>`;
         btn.onclick = () => {
           if (!state.checklist[todayStr]) state.checklist[todayStr] = [];
@@ -681,12 +687,12 @@
       wrap.innerHTML = '';
       counts.forEach((cnt, idx) => {
         const pct = Math.round((cnt / maxVal) * 100);
-        const barColor = cnt === 0 ? 'bg-slate-500/20' : (cnt >= maxVal ? 'bg-amber-500' : 'bg-amber-500/60');
+        const barColor = cnt === 0 ? 'bg-slate-500/25' : (cnt >= maxVal ? 'bg-amber-500' : 'bg-amber-500/65');
         wrap.innerHTML += `
           <div class="flex flex-col items-center gap-1 h-full justify-end">
-            <span class="text-[10px] text-sub tabular-nums">${cnt}</span>
+            <span class="text-[10px] font-bold text-sub tabular-nums">${cnt}</span>
             <div class="w-full max-w-[26px] rounded-t-md ${barColor}" style="height: ${Math.max(8, pct * 0.72)}%"></div>
-            <span class="text-[10px] ${idx === 0 ? 'text-rose-400' : idx === 6 ? 'text-sky-400' : 'text-sub'}">${labels[idx]}</span>
+            <span class="text-[10px] font-bold ${idx === 0 ? 'tc-rose' : idx === 6 ? 'tc-sky' : 'text-sub'}">${labels[idx]}</span>
           </div>
         `;
       });
@@ -711,19 +717,19 @@
       if (isDetoxDone) {
         ring.setAttribute('stroke', '#10b981');
         headerBadge.textContent = m.hasDrinkTime ? '금주 유지 중' : '대기 중';
-        headerBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-500 border border-emerald-500/30';
-        iconBg.className = 'w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-teal-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-500';
+        headerBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 tc-emerald border border-emerald-500/35';
+        iconBg.className = 'w-9 h-9 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center tc-emerald';
         dashTitle.textContent = m.hasDrinkTime ? '해독 완료 · 금주 유지 중' : '기록 대기 중';
-        dashTitle.className = 'text-sm font-bold text-emerald-500 mb-4';
+        dashTitle.className = 'text-sm font-bold tc-emerald mb-4';
         dashSub.textContent = m.hasDrinkTime ? '해독 완료' : '미기록';
         dashTimer.textContent = m.hasDrinkTime ? `연속 금주 ${Math.floor(m.daysSince)}일 ${Math.floor(m.hoursSince % 24)}시간` : '오늘 기록을 추가해 시작하세요';
       } else {
         ring.setAttribute('stroke', '#f59e0b');
         headerBadge.textContent = '알콜 분해 해독 중';
-        headerBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-500 border border-amber-500/30';
-        iconBg.className = 'w-9 h-9 rounded-2xl bg-gradient-to-br from-amber-500/25 to-orange-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500';
+        headerBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 tc-amber border border-amber-500/35';
+        iconBg.className = 'w-9 h-9 rounded-2xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center tc-amber';
         dashTitle.textContent = '알콜 분해 해독 중';
-        dashTitle.className = 'text-sm font-bold text-amber-500 mb-4';
+        dashTitle.className = 'text-sm font-bold tc-amber mb-4';
         dashSub.textContent = '해독 진행 중';
         const remainH = Math.max(0, m.detoxTargetHours - m.hoursSince);
         dashTimer.textContent = `해독 진행 중 · 남은 시간 ${Math.floor(remainH)}시간 ${Math.floor((remainH % 1) * 60)}분`;
@@ -739,27 +745,27 @@
 
       if (!m.hasDrinkTime || m.hoursSince >= 48) {
         wBadge.textContent = '🏋️ 오늘 운동 가이드: 고중량 · 스텝밀 고강도 OK';
-        wBadge.className = 'mt-4 w-full py-2.5 px-3 rounded-xl bg-emerald-500/12 border border-emerald-500/25 text-xs font-semibold text-emerald-500';
+        wBadge.className = 'mt-4 w-full py-2.5 px-3 rounded-xl bg-emerald-500/12 border border-emerald-500/35 text-xs font-bold tc-emerald';
         wTag.textContent = '고강도 최적';
-        wTag.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500';
-        mps.textContent = '정상 100%'; mps.className = 'font-bold text-emerald-500 mt-0.5';
-        fat.textContent = '정상 연소 중'; fat.className = 'font-bold text-emerald-500 mt-0.5';
+        wTag.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 tc-emerald border border-emerald-500/30';
+        mps.textContent = '정상 100%'; mps.className = 'font-bold tc-emerald mt-0.5';
+        fat.textContent = '정상 연소 중'; fat.className = 'font-bold tc-emerald mt-0.5';
         wAdvice.textContent = '근단백질 합성과 지방 연소 효율이 모두 정상입니다.';
       } else if (m.hoursSince >= 24) {
         wBadge.textContent = '💪 오늘 운동 가이드: 중강도 · 볼륨 조절 권장';
-        wBadge.className = 'mt-4 w-full py-2.5 px-3 rounded-xl bg-amber-500/12 border border-amber-500/25 text-xs font-semibold text-amber-500';
+        wBadge.className = 'mt-4 w-full py-2.5 px-3 rounded-xl bg-amber-500/12 border border-amber-500/35 text-xs font-bold tc-amber';
         wTag.textContent = '회복 구간';
-        wTag.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500';
-        mps.textContent = '회복 중 (~80%)'; mps.className = 'font-bold text-amber-500 mt-0.5';
-        fat.textContent = '정상 연소 진입'; fat.className = 'font-bold text-emerald-500 mt-0.5';
+        wTag.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 tc-amber border border-amber-500/30';
+        mps.textContent = '회복 중 (~80%)'; mps.className = 'font-bold tc-amber mt-0.5';
+        fat.textContent = '정상 연소 진입'; fat.className = 'font-bold tc-emerald mt-0.5';
         wAdvice.textContent = '해독은 끝났지만 근단백질 합성은 회복 중입니다. 적정 중량과 수분 보충을 챙기세요.';
       } else {
         wBadge.textContent = '🚶 오늘 운동 가이드: 저강도 유산소 · 스트레칭 위주';
-        wBadge.className = 'mt-4 w-full py-2.5 px-3 rounded-xl bg-rose-500/12 border border-rose-500/25 text-xs font-semibold text-rose-500';
+        wBadge.className = 'mt-4 w-full py-2.5 px-3 rounded-xl bg-rose-500/12 border border-rose-500/35 text-xs font-bold tc-rose';
         wTag.textContent = '휴식 권장';
-        wTag.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500';
-        mps.textContent = '합성 저하 (~70%)'; mps.className = 'font-bold text-rose-500 mt-0.5';
-        fat.textContent = '지방 연소 억제'; fat.className = 'font-bold text-rose-500 mt-0.5';
+        wTag.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 tc-rose border border-rose-500/30';
+        mps.textContent = '합성 저하 (~70%)'; mps.className = 'font-bold tc-rose mt-0.5';
+        fat.textContent = '지방 연소 억제'; fat.className = 'font-bold tc-rose mt-0.5';
         wAdvice.textContent = '알코올 분해가 최우선이라 근성장 효율과 지방 연소가 일시 저하됩니다.';
       }
 
@@ -809,22 +815,22 @@
       for (let d = 1; d <= daysInMonth; d++) {
         const ds = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const val = state.logs[ds];
-        let cls = 'sub-box text-sub', label = '미기록';
+        let cls = 'sub-box text-sub font-semibold', label = '미기록';
         if (val === 'drink') {
           const lv = state.drinkLevels[ds];
-          cls = 'bg-amber-500/20 text-amber-500 border border-amber-500/50 font-bold';
+          cls = 'bg-amber-500/20 tc-amber border border-amber-500/50 font-bold';
           label = lv === 'light' ? '가볍게' : lv === 'heavy' ? '과음' : '음주';
         } else if (val === 'clean') {
-          cls = 'bg-emerald-500/20 text-emerald-500 border border-emerald-500/40 font-semibold';
+          cls = 'bg-emerald-500/20 tc-emerald border border-emerald-500/50 font-bold';
           label = '금주';
         } else if (ds === todayStr) {
-          cls = 'sub-box border-2 border-emerald-500/50 font-semibold';
+          cls = 'sub-box border-2 border-emerald-500/60 font-bold';
           label = '미기록';
         }
 
         const btn = document.createElement('button');
         btn.className = `aspect-square rounded-xl flex flex-col items-center justify-center text-xs ${cls}`;
-        btn.innerHTML = `<span>${d}</span><span class="text-[9px] opacity-85">${ds <= todayStr ? label : ''}</span>`;
+        btn.innerHTML = `<span>${d}</span><span class="text-[9px] font-bold">${ds <= todayStr ? label : ''}</span>`;
         btn.onclick = () => {
           if (ds > todayStr) return;
           editingDateStr = ds;
@@ -862,27 +868,72 @@
       };
     });
 
-    const calcCounts = { soju: 0, kaoliang: 0, beer: 0 };
+    // 6종 주종 리스트 렌더링 (잔 / 반병 / 병 단위 버튼)
+    function renderDrinkCalcList() {
+      const wrap = document.getElementById('drinkCalcList');
+      wrap.innerHTML = '';
+      DRINK_TYPES.forEach(dt => {
+        const curMl = drinkMl[dt.key];
+        const bottles = curMl / dt.bottleMl;
+        const summary = curMl === 0
+          ? '0'
+          : (bottles >= 0.5 ? `${bottles.toFixed(1).replace(/\.0$/, '')}병 (${curMl}ml)` : `${curMl}ml`);
+
+        const card = document.createElement('div');
+        card.className = 'sub-box p-2.5 space-y-2';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-xs">${dt.name}</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-extrabold ${curMl > 0 ? 'tc-amber' : 'text-sub'} tabular-nums">${summary}</span>
+              ${curMl > 0 ? `<button type="button" class="px-1.5 py-0.5 rounded bg-slate-500/25 text-[10px] font-bold" data-clear="${dt.key}">✕</button>` : ''}
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+            <button type="button" class="py-1.5 rounded-lg bg-sky-500/15 tc-sky border border-sky-500/35 font-bold active:scale-95" data-add="${dt.key}" data-ml="${dt.glassMl}">+잔</button>
+            <button type="button" class="py-1.5 rounded-lg bg-emerald-500/15 tc-emerald border border-emerald-500/35 font-bold active:scale-95" data-add="${dt.key}" data-ml="${dt.halfMl}">+반병</button>
+            <button type="button" class="py-1.5 rounded-lg bg-amber-500/15 tc-amber border border-amber-500/35 font-bold active:scale-95" data-add="${dt.key}" data-ml="${dt.bottleMl}">+병</button>
+          </div>
+        `;
+        wrap.appendChild(card);
+      });
+
+      wrap.querySelectorAll('[data-add]').forEach(btn => {
+        btn.onclick = () => {
+          const key = btn.dataset.add;
+          const ml = parseInt(btn.dataset.ml, 10);
+          drinkMl[key] += ml;
+          renderDrinkCalcList();
+          updateBacPreview();
+        };
+      });
+      wrap.querySelectorAll('[data-clear]').forEach(btn => {
+        btn.onclick = () => {
+          drinkMl[btn.dataset.clear] = 0;
+          renderDrinkCalcList();
+          updateBacPreview();
+        };
+      });
+    }
+
     function updateBacPreview() {
       const w = state.weightKg || 59;
-      const g = (calcCounts.soju * 50 * 0.16 + calcCounts.kaoliang * 30 * 0.34 + calcCounts.beer * 355 * 0.045) * 0.7894;
-      const peakBac = g > 0 ? (g / (w * 0.68 * 10)) : 0;
+      let totalAlcoholG = 0;
+      DRINK_TYPES.forEach(dt => {
+        totalAlcoholG += drinkMl[dt.key] * dt.abv * 0.7894;
+      });
+      const peakBac = totalAlcoholG > 0 ? (totalAlcoholG / (w * 0.68 * 10)) : 0;
       const hours = peakBac > 0 ? Math.max(2, Math.ceil((peakBac / 0.015) * 1.15)) : 24;
       let level = 'normal', lvText = '보통(1.0배)';
-      if (g > 0 && g <= 22) { level = 'light'; lvText = '가볍게(0.5배)'; }
-      else if (g >= 55) { level = 'heavy'; lvText = '과음(1.5배)'; }
+      if (totalAlcoholG > 0 && totalAlcoholG <= 22) { level = 'light'; lvText = '가볍게(0.5배)'; }
+      else if (totalAlcoholG >= 55) { level = 'heavy'; lvText = '과음(1.5배)'; }
 
-      document.getElementById('cntSoju').textContent = calcCounts.soju;
-      document.getElementById('cntKaoliang').textContent = calcCounts.kaoliang;
-      document.getElementById('cntBeer').textContent = calcCounts.beer;
       document.getElementById('bacWeightLabel').textContent = w;
-      document.getElementById('bacResultText').textContent = g > 0
-        ? `약 ${hours}시간 · ${lvText} (BAC ~${peakBac.toFixed(3)}%)`
+      document.getElementById('bacResultText').textContent = totalAlcoholG > 0
+        ? `약 ${hours}시간 · ${lvText} (알코올 ${totalAlcoholG.toFixed(1)}g)`
         : `기본 24시간 · ${lvText}`;
       return { hours, level };
     }
-    document.getElementById('btnSojuHalf').onclick = () => { calcCounts.soju = Math.round((calcCounts.soju + 4) * 10) / 10; updateBacPreview(); };
-    document.getElementById('btnSojuOne').onclick = () => { calcCounts.soju = Math.round((calcCounts.soju + 7.5) * 10) / 10; updateBacPreview(); };
 
     function renderSimulator(lv) {
       const mult = lv === 'light' ? 0.5 : lv === 'heavy' ? 1.5 : 1.0;
@@ -892,31 +943,30 @@
       const limit = state.monthlyLimit ?? 4;
       const remain = limit - mc.drink;
 
-      // 허용 / 주의 / 경고 판정 (시뮬레이터 내부 전용)
       const vBox = document.getElementById('simVerdictBox');
       const vLabel = document.getElementById('simVerdictLabel');
       const vDesc = document.getElementById('simVerdictDesc');
 
       const days = cur.hasDrinkTime ? cur.daysSince : 999;
       if (days < 3 || cur.overall < 65 || remain <= 0) {
-        vBox.className = 'rounded-xl p-3 border border-rose-500/40 bg-rose-500/12 text-rose-400 text-center space-y-1';
+        vBox.className = 'rounded-xl p-3 border border-rose-500/45 bg-rose-500/12 tc-rose text-center space-y-1';
         vLabel.textContent = '🔴 경고';
         vDesc.textContent = remain <= 0
           ? '이번 달 음주 한도를 이미 채웠거나 초과했습니다.'
           : '해독·컨디션 회복 구간입니다. 추가 섭취 시 간 피로가 누적됩니다.';
-      } else if (days < 7 || cur.overall < 85 || remain === 1) {
-        vBox.className = 'rounded-xl p-3 border border-amber-500/40 bg-amber-500/12 text-amber-400 text-center space-y-1';
+      } else if (days < 7 || cur.overall < 85) {
+        vBox.className = 'rounded-xl p-3 border border-amber-500/45 bg-amber-500/12 tc-amber text-center space-y-1';
         vLabel.textContent = '🟡 주의';
-        vDesc.textContent = '회복 주기가 진행 중이거나 월간 한도가 1회 남았습니다. 소량 섭취를 권장합니다.';
+        vDesc.textContent = '회복 주기가 아직 진행 중입니다. 섭취 시 회복이 지연되므로 소량을 권장합니다.';
       } else {
-        vBox.className = 'rounded-xl p-3 border border-emerald-500/40 bg-emerald-500/12 text-emerald-400 text-center space-y-1';
+        vBox.className = 'rounded-xl p-3 border border-emerald-500/45 bg-emerald-500/12 tc-emerald text-center space-y-1';
         vLabel.textContent = '🟢 허용';
-        vDesc.textContent = '간·수면·컨디션이 기준치 이상 회복됐으며 월간 한도도 여유가 있습니다.';
+        vDesc.textContent = '간·수면·컨디션이 기준치 이상 충분히 회복된 상태입니다.';
       }
 
       const row = (name, before, drop) => {
         const after = Math.max(0, before - drop);
-        return `<div class="flex justify-between"><span>${name}</span><span class="tabular-nums"><b>${Math.round(before)}%</b> → <b class="text-rose-500">${Math.round(after)}%</b> <span class="text-[10px] text-rose-500/80">(-${Math.round(drop)}%)</span></span></div>`;
+        return `<div class="flex justify-between"><span>${name}</span><span class="tabular-nums"><b>${Math.round(before)}%</b> → <b class="tc-rose">${Math.round(after)}%</b> <span class="text-[10px] tc-rose">(-${Math.round(drop)}%)</span></span></div>`;
       };
       document.getElementById('simBody').innerHTML =
         row('컨디션 (3일)', cur.condition, cur.condition) +
@@ -924,7 +974,7 @@
         row('심혈관 (14일)', cur.cardio, 15 * mult) +
         row('대사·체중 (30일)', cur.meta, 10 * mult) +
         row('간 회복도 (60일)', cur.liver, 7 * mult) +
-        `<div class="pt-2 mt-1 border-t border-slate-500/20 flex justify-between text-amber-500"><span>이번 달 목표</span><b>${mc.drink}회 → ${mc.drink + 1} / ${limit}회</b></div>`;
+        `<div class="pt-2 mt-1 border-t border-slate-500/25 flex justify-between tc-amber"><span>이번 달 목표</span><b>${mc.drink}회 → ${mc.drink + 1} / ${limit}회</b></div>`;
     }
 
     document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -938,13 +988,17 @@
 
     const drinkModal = document.getElementById('drinkModal');
     document.getElementById('btnRecordDrinkNow').onclick = () => {
-      calcCounts.soju = 0; calcCounts.kaoliang = 0; calcCounts.beer = 0;
+      DRINK_TYPES.forEach(dt => drinkMl[dt.key] = 0);
+      renderDrinkCalcList();
       updateBacPreview();
       drinkModal.classList.remove('hidden'); drinkModal.classList.add('flex');
     };
+    document.getElementById('btnResetCalc').onclick = () => {
+      DRINK_TYPES.forEach(dt => drinkMl[dt.key] = 0);
+      renderDrinkCalcList();
+      updateBacPreview();
+    };
     document.getElementById('btnCloseDrinkModal').onclick = () => drinkModal.classList.add('hidden');
-    document.querySelectorAll('.calc-plus').forEach(b => b.onclick = () => { calcCounts[b.dataset.type]++; updateBacPreview(); });
-    document.querySelectorAll('.calc-minus').forEach(b => b.onclick = () => { calcCounts[b.dataset.type] = Math.max(0, Math.floor(calcCounts[b.dataset.type] - 1)); updateBacPreview(); });
     document.getElementById('btnConfirmDrink').onclick = () => {
       const { hours, level } = updateBacPreview();
       const now = Date.now(), todayStr = toDateStr(new Date(now));
@@ -962,7 +1016,7 @@
     document.querySelectorAll('.sim-lv').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('.sim-lv').forEach(b => b.className = 'sim-lv flex-1 py-1.5 rounded-lg sub-box');
-        btn.className = 'sim-lv flex-1 py-1.5 rounded-lg bg-amber-500/20 text-amber-500 border border-amber-500/40 font-semibold';
+        btn.className = 'sim-lv flex-1 py-1.5 rounded-lg bg-amber-500/20 tc-amber border border-amber-500/45';
         renderSimulator(btn.dataset.sim);
       };
     });
