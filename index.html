@@ -431,13 +431,20 @@
   <div id="simModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="card w-full max-w-xs p-5 space-y-3">
       <h3 class="text-base font-bold text-center">🤔 오늘 마시면 어떻게 될까?</h3>
+
+      <!-- 허용 / 주의 / 경고 판정 배지 (시뮬레이터 내부 전용) -->
+      <div id="simVerdictBox" class="rounded-xl p-3 border text-center space-y-1">
+        <p id="simVerdictLabel" class="text-sm font-extrabold">허용</p>
+        <p id="simVerdictDesc" class="text-[11px] leading-relaxed opacity-90"></p>
+      </div>
+
       <div class="flex gap-1.5 text-xs">
         <button data-sim="light" class="sim-lv flex-1 py-1.5 rounded-lg sub-box">가볍게</button>
         <button data-sim="normal" class="sim-lv flex-1 py-1.5 rounded-lg bg-amber-500/20 text-amber-500 border border-amber-500/40 font-semibold">보통</button>
         <button data-sim="heavy" class="sim-lv flex-1 py-1.5 rounded-lg sub-box">과음</button>
       </div>
       <div id="simBody" class="space-y-2 text-xs sub-box p-3"></div>
-      <button id="btnCloseSimModal" class="w-full py-2.5 rounded-xl sub-box text-sm font-semibold">닫기 (참자!)</button>
+      <button id="btnCloseSimModal" class="w-full py-2.5 rounded-xl sub-box text-sm font-semibold">닫기</button>
     </div>
   </div>
 
@@ -540,7 +547,6 @@
       return 1.0;
     }
 
-    // 명시적으로 기록된 logs만 기반으로 장기 3대 지표 재계산 (미기록일은 중립/유지)
     function recalculateMetricsFromLogs() {
       const logDates = Object.keys(state.logs).sort();
       let cardio = 100, meta = 100, liver = 100;
@@ -625,7 +631,6 @@
       return '';
     }
 
-    // 명시적으로 기록된 날짜만 집계 (미기록은 제외)
     function getMonthCounts(year, month) {
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       let clean = 0, drink = 0;
@@ -785,7 +790,6 @@
       renderWeekdayHeatmap();
     }
 
-    // 미기록 날짜는 무조건 '미기록'으로 표시 (금주로 자동 변환 금지)
     function renderCalendar() {
       const todayStr = toDateStr(new Date());
       document.getElementById('calTitle').textContent = `${calYear}년 ${calMonth + 1}월`;
@@ -832,7 +836,6 @@
       }
     }
 
-    // 캘린더 과거 날짜 수정 시 lastDrinkTimestamp(현재 타이머/컨디션/수면)는 절대 건드리지 않음
     const calEditModal = document.getElementById('calEditModal');
     document.getElementById('btnCloseCalEdit').onclick = () => calEditModal.classList.add('hidden');
     document.getElementById('calEditClean').onclick = () => {
@@ -852,7 +855,6 @@
         if (!editingDateStr) return;
         state.logs[editingDateStr] = 'drink';
         state.drinkLevels[editingDateStr] = btn.dataset.lv;
-        // 오늘 날짜일 때만 현재 타이머 갱신, 과거 날짜 수정 시에는 타이머 보호
         if (editingDateStr === toDateStr(new Date())) {
           state.lastDrinkTimestamp = Date.now();
         }
@@ -888,6 +890,30 @@
       const now = new Date();
       const mc = getMonthCounts(now.getFullYear(), now.getMonth());
       const limit = state.monthlyLimit ?? 4;
+      const remain = limit - mc.drink;
+
+      // 허용 / 주의 / 경고 판정 (시뮬레이터 내부 전용)
+      const vBox = document.getElementById('simVerdictBox');
+      const vLabel = document.getElementById('simVerdictLabel');
+      const vDesc = document.getElementById('simVerdictDesc');
+
+      const days = cur.hasDrinkTime ? cur.daysSince : 999;
+      if (days < 3 || cur.overall < 65 || remain <= 0) {
+        vBox.className = 'rounded-xl p-3 border border-rose-500/40 bg-rose-500/12 text-rose-400 text-center space-y-1';
+        vLabel.textContent = '🔴 경고';
+        vDesc.textContent = remain <= 0
+          ? '이번 달 음주 한도를 이미 채웠거나 초과했습니다.'
+          : '해독·컨디션 회복 구간입니다. 추가 섭취 시 간 피로가 누적됩니다.';
+      } else if (days < 7 || cur.overall < 85 || remain === 1) {
+        vBox.className = 'rounded-xl p-3 border border-amber-500/40 bg-amber-500/12 text-amber-400 text-center space-y-1';
+        vLabel.textContent = '🟡 주의';
+        vDesc.textContent = '회복 주기가 진행 중이거나 월간 한도가 1회 남았습니다. 소량 섭취를 권장합니다.';
+      } else {
+        vBox.className = 'rounded-xl p-3 border border-emerald-500/40 bg-emerald-500/12 text-emerald-400 text-center space-y-1';
+        vLabel.textContent = '🟢 허용';
+        vDesc.textContent = '간·수면·컨디션이 기준치 이상 회복됐으며 월간 한도도 여유가 있습니다.';
+      }
+
       const row = (name, before, drop) => {
         const after = Math.max(0, before - drop);
         return `<div class="flex justify-between"><span>${name}</span><span class="tabular-nums"><b>${Math.round(before)}%</b> → <b class="text-rose-500">${Math.round(after)}%</b> <span class="text-[10px] text-rose-500/80">(-${Math.round(drop)}%)</span></span></div>`;
