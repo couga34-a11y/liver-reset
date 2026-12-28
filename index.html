@@ -45,7 +45,6 @@
       transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.4s ease;
       transform: rotate(-90deg);
       transform-origin: 50% 50%;
-      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.35));
     }
     .bar-fill { transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
     .card {
@@ -114,7 +113,7 @@
           </div>
         </div>
 
-        <p id="dashTimerText" class="text-sm font-semibold mt-4 tabular-nums">연속 금주 0일 0시간</p>
+        <p id="dashTimerText" class="text-sm font-semibold mt-4 tabular-nums">기록 대기 중</p>
         <p id="dashLastDrinkText" class="text-[11px] text-sub mt-1">최근 음주 기록 없음</p>
 
         <div id="dashWorkoutBadge" class="mt-4 w-full py-2.5 px-3 rounded-xl bg-emerald-500/12 border border-emerald-500/25 text-xs font-semibold text-emerald-500">
@@ -122,7 +121,6 @@
         </div>
       </div>
 
-      <!-- 해독/컨디션 회복 체크리스트 (3일 이내 노출) -->
       <div id="detoxChecklistCard" class="card p-4 space-y-2.5 hidden border-amber-500/30">
         <div class="flex items-center justify-between">
           <h3 class="text-xs font-bold text-amber-500">💧 회복 부스터 체크리스트</h3>
@@ -278,7 +276,7 @@
         <div class="flex items-center justify-center gap-4 pt-2 border-t border-slate-500/20 text-[11px] text-sub">
           <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>금주</span>
           <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>음주</span>
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>미정</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>미기록</span>
         </div>
       </div>
 
@@ -290,7 +288,7 @@
         <div id="weekdayChart" class="grid grid-cols-7 gap-2 items-end h-24 pt-2"></div>
       </div>
 
-      <p class="text-[11px] text-center text-sub">날짜를 누르면 금주 / 음주(강도 선택) / 미정을 바로 수정할 수 있습니다.</p>
+      <p class="text-[11px] text-center text-sub">지난 날짜 수정은 장기 지표에만 반영되며, 현재 해독 타이머는 건드리지 않습니다.</p>
     </section>
 
     <!-- 4. 설정 탭 -->
@@ -313,7 +311,7 @@
       </div>
 
       <div class="card p-4 space-y-3">
-        <h3 class="font-bold text-sm">기존 금주 / 최근 음주 일시 직접 설정</h3>
+        <h3 class="font-bold text-sm">최근 음주(해독 시작) 일시 직접 설정</h3>
         <input id="manualDateTime" type="datetime-local" class="w-full sub-box px-3 py-2.5 text-sm outline-none" />
         <button id="btnApplyManualTime" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-semibold text-sm transition">
           이 시점 기준으로 적용
@@ -334,7 +332,7 @@
       <div class="card p-4 space-y-2.5">
         <h3 class="font-bold text-sm text-rose-500">전체 데이터 초기화</h3>
         <button id="btnResetAll" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-500 font-semibold text-sm">
-          기록 전체 삭제
+          기록 전체 삭제 (미기록으로 초기화)
         </button>
       </div>
     </section>
@@ -366,7 +364,6 @@
   <div id="drinkModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="card w-full max-w-xs p-5 space-y-3">
       <h3 class="text-base font-bold text-center">오늘 음주 기록 & 해독 계산</h3>
-
       <div class="space-y-2 text-xs">
         <div class="sub-box px-3 py-2 space-y-2">
           <div class="flex items-center justify-between">
@@ -382,7 +379,6 @@
             <button type="button" id="btnSojuOne" class="flex-1 py-1 rounded-lg bg-amber-500/15 text-amber-500 text-[10px] font-semibold">+1병(7.5잔)</button>
           </div>
         </div>
-
         <div class="flex items-center justify-between sub-box px-3 py-2">
           <span>연태고량주(34도 / 잔)</span>
           <div class="flex items-center gap-2">
@@ -391,7 +387,6 @@
             <button type="button" class="calc-plus w-7 h-7 rounded-lg bg-slate-500/20 font-bold" data-type="kaoliang">+</button>
           </div>
         </div>
-
         <div class="flex items-center justify-between sub-box px-3 py-2">
           <span>맥주(4.5도 / 355ml)</span>
           <div class="flex items-center gap-2">
@@ -401,12 +396,10 @@
           </div>
         </div>
       </div>
-
       <div class="rounded-xl bg-amber-500/12 border border-amber-500/25 p-3 text-center space-y-0.5">
         <p class="text-[11px] text-amber-500/80">예상 해독 시간 (체중 <span id="bacWeightLabel">59</span>kg 기준)</p>
         <p id="bacResultText" class="text-sm font-bold text-amber-500">기본 24시간 · 보통(1.0배)</p>
       </div>
-
       <div class="grid grid-cols-2 gap-2 pt-1">
         <button id="btnCloseDrinkModal" class="py-2.5 rounded-xl sub-box text-sm font-semibold">취소</button>
         <button id="btnConfirmDrink" class="py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-white text-sm font-semibold">기록 저장</button>
@@ -420,7 +413,7 @@
       <h3 id="calEditTitle" class="text-base font-bold">날짜 기록 수정</h3>
       <div class="grid grid-cols-2 gap-2">
         <button id="calEditClean" class="py-2.5 rounded-xl bg-emerald-500 text-white font-semibold text-xs">금주</button>
-        <button id="calEditUndecided" class="py-2.5 rounded-xl sub-box font-semibold text-xs">미정(삭제)</button>
+        <button id="calEditUndecided" class="py-2.5 rounded-xl sub-box font-semibold text-xs">미기록(지우기)</button>
       </div>
       <div class="pt-1 border-t border-slate-500/20 space-y-1.5">
         <p class="text-[11px] text-sub">음주 강도 선택</p>
@@ -448,21 +441,7 @@
     </div>
   </div>
 
-  <!-- 어제 음주 여부 확인 팝업 -->
-  <div id="yesterdayModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="card w-full max-w-xs p-5 space-y-4 text-center">
-      <h3 class="text-base font-bold">어제 기록이 비어 있어요</h3>
-      <p id="yesterdayModalDate" class="text-xs text-sub">어제 술을 드셨나요?</p>
-      <div class="grid grid-cols-2 gap-2.5">
-        <button id="modalYesterdayClean" class="py-2.5 rounded-xl bg-emerald-500 text-white font-semibold text-sm">금주했어요</button>
-        <button id="modalYesterdayDrink" class="py-2.5 rounded-xl bg-amber-500 text-white font-semibold text-sm">마셨어요</button>
-      </div>
-      <button id="modalYesterdaySkip" class="text-xs text-sub underline">나중에 기록</button>
-    </div>
-  </div>
-
   <script>
-    // PWA 인라인 매니페스트
     (function setupManifest() {
       const iconSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='#0f172a'/><path d='M96 36c30 24 52 54 52 84a52 52 0 11-104 0c0-30 22-60 52-84z' fill='#10b981'/></svg>`;
       const iconUrl = 'data:image/svg+xml;base64,' + btoa(iconSvg);
@@ -497,20 +476,7 @@
       return `${y}-${m}-${d}`;
     }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (!parsed.logs) parsed.logs = {};
-          if (!parsed.drinkLevels) parsed.drinkLevels = {};
-          if (!parsed.checklist) parsed.checklist = {};
-          if (typeof parsed.monthlyLimit !== 'number') parsed.monthlyLimit = 4;
-          if (typeof parsed.weightKg !== 'number') parsed.weightKg = 59;
-          if (!parsed.theme) parsed.theme = 'dark';
-          return parsed;
-        }
-      } catch (e) {}
+    function createEmptyState() {
       return {
         startDate: toDateStr(new Date()),
         lastDrinkTimestamp: null,
@@ -520,9 +486,29 @@
         theme: 'dark',
         logs: {},
         drinkLevels: {},
-        checklist: {},
-        lastPromptDismissed: null
+        checklist: {}
       };
+    }
+
+    function normalizeState(rawObj) {
+      const base = createEmptyState();
+      if (!rawObj || typeof rawObj !== 'object') return base;
+      const merged = { ...base, ...rawObj };
+      merged.logs = (rawObj.logs && typeof rawObj.logs === 'object') ? rawObj.logs : {};
+      merged.drinkLevels = (rawObj.drinkLevels && typeof rawObj.drinkLevels === 'object') ? rawObj.drinkLevels : {};
+      merged.checklist = (rawObj.checklist && typeof rawObj.checklist === 'object') ? rawObj.checklist : {};
+      if (typeof merged.monthlyLimit !== 'number') merged.monthlyLimit = 4;
+      if (typeof merged.weightKg !== 'number') merged.weightKg = 59;
+      if (!merged.theme) merged.theme = 'dark';
+      return merged;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return normalizeState(JSON.parse(raw));
+      } catch (e) {}
+      return createEmptyState();
     }
 
     function saveState() {
@@ -554,14 +540,14 @@
       return 1.0;
     }
 
+    // 명시적으로 기록된 logs만 기반으로 장기 3대 지표 재계산 (미기록일은 중립/유지)
     function recalculateMetricsFromLogs() {
-      const todayStr = toDateStr(new Date());
       const logDates = Object.keys(state.logs).sort();
-      let startStr = state.startDate || todayStr;
-      if (logDates.length > 0 && logDates[0] < startStr) startStr = logDates[0];
-
       let cardio = 100, meta = 100, liver = 100;
-      const cursor = new Date(startStr + 'T00:00:00');
+      if (logDates.length === 0) return { cardio, meta, liver };
+
+      const todayStr = toDateStr(new Date());
+      const cursor = new Date(logDates[0] + 'T00:00:00');
       const today = new Date(todayStr + 'T00:00:00');
 
       while (cursor <= today) {
@@ -572,7 +558,7 @@
           cardio = Math.max(0, cardio - 15 * mult);
           meta = Math.max(0, meta - 10 * mult);
           liver = Math.max(0, liver - 7 * mult);
-        } else if (ds < todayStr || val === 'clean') {
+        } else if (val === 'clean') {
           cardio = Math.min(100, cardio + (100 / 14));
           meta = Math.min(100, meta + (100 / 30));
           liver = Math.min(100, liver + (100 / 60));
@@ -584,73 +570,70 @@
 
     function getRecentChecklistBonus(daysSince) {
       if (daysSince >= 3) return 0;
-      const todayStr = toDateStr(new Date());
-      const done = state.checklist[todayStr] || [];
+      const done = state.checklist[toDateStr(new Date())] || [];
       return done.length * 2;
     }
 
     function calculateMedicalMetrics() {
       const now = Date.now();
-      const refTime = state.lastDrinkTimestamp || (state.startDate ? new Date(state.startDate + 'T00:00:00').getTime() : now);
-      const elapsedMs = Math.max(0, now - refTime);
+      const hasDrinkTime = Boolean(state.lastDrinkTimestamp);
+      const elapsedMs = hasDrinkTime ? Math.max(0, now - state.lastDrinkTimestamp) : 0;
       const daysSince = elapsedMs / MS_PER_DAY;
       const hoursSince = elapsedMs / MS_PER_HOUR;
       const detoxTargetHours = state.lastDetoxHours || DEFAULT_DETOX_HOURS;
 
-      const baseCondition = state.lastDrinkTimestamp ? Math.min(100, (daysSince / 3) * 100) : 100;
-      const condition = Math.min(100, baseCondition + (state.lastDrinkTimestamp ? getRecentChecklistBonus(daysSince) : 0));
+      const baseCondition = hasDrinkTime ? Math.min(100, (daysSince / 3) * 100) : 100;
+      const condition = Math.min(100, baseCondition + (hasDrinkTime ? getRecentChecklistBonus(daysSince) : 0));
 
       let sleep = 100;
-      if (state.lastDrinkTimestamp) {
+      if (hasDrinkTime) {
         sleep = daysSince >= 1 ? Math.min(100, ((daysSince - 1) / 6) * 100) : 0;
       }
 
       const { cardio, meta, liver } = recalculateMetricsFromLogs();
       const overall = (condition + sleep + cardio + meta + liver) / 5;
-      const detoxPct = state.lastDrinkTimestamp ? Math.min(100, (hoursSince / detoxTargetHours) * 100) : 100;
+      const detoxPct = hasDrinkTime ? Math.min(100, (hoursSince / detoxTargetHours) * 100) : 100;
 
-      return { overall, condition, sleep, cardio, meta, liver, detoxPct, detoxTargetHours, daysSince, hoursSince };
+      return { overall, condition, sleep, cardio, meta, liver, detoxPct, detoxTargetHours, daysSince, hoursSince, hasDrinkTime };
     }
 
-    function getMedicalComment(type, score, days) {
+    function getMedicalComment(type, score, days, hasDrinkTime) {
       if (type === 'condition') {
-        if (score >= 100) return '수분·전해질 균형과 피로가 정상 컨디션으로 돌아왔습니다.';
+        if (!hasDrinkTime || score >= 100) return '수분·전해질 균형과 피로가 정상 컨디션입니다.';
         return `피로·활력 회복 중 · 약 ${Math.max(0, Math.ceil(72 - days * 24))}시간 후 100%`;
       }
       if (type === 'sleep') {
+        if (!hasDrinkTime || score >= 100) return '깊은 수면과 렘(REM) 수면 리듬이 정상 상태입니다.';
         if (days < 1) return '알코올 대사로 렘(REM) 수면 구조가 일시 억제된 상태입니다.';
-        if (score >= 100) return '깊은 수면과 렘(REM) 수면 리듬이 완전히 정상화되었습니다.';
         return `금주 ${Math.floor(days) + 1}일차 · 7일차에 수면의 질이 100% 복구됩니다.`;
       }
       if (type === 'cardio') {
         if (score >= 95) return '안정 시 심박수와 혈관 탄력성이 최상의 균형을 유지 중입니다.';
         if (score >= 70) return '교감신경 흥분이 가라앉고 혈압이 안정기에 진입했습니다.';
-        return '일시적 혈압·심박 부담이 해소되는 단계입니다. (완전 회복 약 14일 주기)';
+        return '일시적 혈압·심박 부담이 해소되는 단계입니다. (14일 주기)';
       }
       if (type === 'meta') {
-        if (score >= 95) return '지방 연소 효율과 인슐린 민감도가 정상 궤도에 올랐습니다.';
-        if (score >= 70) return '알코올 분해에 밀렸던 기초대사와 체지방 연소가 활발합니다.';
-        return '단기 음주로 지연된 지방 대사를 회복하는 중입니다. (완전 회복 약 30일 주기)';
+        if (score >= 95) return '지방 연소 효율과 인슐린 민감도가 정상 궤도입니다.';
+        if (score >= 70) return '기초대사와 체지방 연소가 활발하게 회복 중입니다.';
+        return '단기 음주로 지연된 지방 대사를 회복 중입니다. (30일 주기)';
       }
       if (type === 'liver') {
-        if (score >= 95) return '간 효소 수치와 간세포 컨디션이 매우 안정적인 상태입니다.';
+        if (score >= 95) return '간 효소 수치와 간세포 컨디션이 매우 안정적입니다.';
         if (score >= 70) return '누적된 해독 피로가 걷히고 간세포 재생이 순조롭습니다.';
-        return '일시적 해독 과부하가 완화되고 있습니다. (완전 회복 약 60일 주기)';
+        return '일시적 해독 과부하가 완화되고 있습니다. (60일 주기)';
       }
       return '';
     }
 
+    // 명시적으로 기록된 날짜만 집계 (미기록은 제외)
     function getMonthCounts(year, month) {
-      const todayStr = toDateStr(new Date());
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       let clean = 0, drink = 0;
       for (let d = 1; d <= daysInMonth; d++) {
         const ds = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        if (ds > todayStr) continue;
         const val = state.logs[ds];
         if (val === 'drink') drink++;
         else if (val === 'clean') clean++;
-        else if (ds < todayStr) clean++;
       }
       return { clean, drink };
     }
@@ -673,8 +656,7 @@
           const idx = state.checklist[todayStr].indexOf(item.id);
           if (idx >= 0) state.checklist[todayStr].splice(idx, 1);
           else state.checklist[todayStr].push(item.id);
-          saveState();
-          renderAll();
+          saveState(); renderAll();
         };
         wrap.appendChild(btn);
       });
@@ -723,17 +705,15 @@
 
       if (isDetoxDone) {
         ring.setAttribute('stroke', '#10b981');
-        ring.style.filter = 'drop-shadow(0 0 8px rgba(16,185,129,0.4))';
-        headerBadge.textContent = '금주 유지 중';
+        headerBadge.textContent = m.hasDrinkTime ? '금주 유지 중' : '대기 중';
         headerBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-500 border border-emerald-500/30';
         iconBg.className = 'w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-teal-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-500';
-        dashTitle.textContent = '해독 완료 · 금주 유지 중';
+        dashTitle.textContent = m.hasDrinkTime ? '해독 완료 · 금주 유지 중' : '기록 대기 중';
         dashTitle.className = 'text-sm font-bold text-emerald-500 mb-4';
-        dashSub.textContent = '해독 완료';
-        dashTimer.textContent = `연속 금주 ${Math.floor(m.daysSince)}일 ${Math.floor(m.hoursSince % 24)}시간`;
+        dashSub.textContent = m.hasDrinkTime ? '해독 완료' : '미기록';
+        dashTimer.textContent = m.hasDrinkTime ? `연속 금주 ${Math.floor(m.daysSince)}일 ${Math.floor(m.hoursSince % 24)}시간` : '오늘 기록을 추가해 시작하세요';
       } else {
         ring.setAttribute('stroke', '#f59e0b');
-        ring.style.filter = 'drop-shadow(0 0 8px rgba(245,158,11,0.45))';
         headerBadge.textContent = '알콜 분해 해독 중';
         headerBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-500 border border-amber-500/30';
         iconBg.className = 'w-9 h-9 rounded-2xl bg-gradient-to-br from-amber-500/25 to-orange-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500';
@@ -744,7 +724,7 @@
         dashTimer.textContent = `해독 진행 중 · 남은 시간 ${Math.floor(remainH)}시간 ${Math.floor((remainH % 1) * 60)}분`;
       }
 
-      renderChecklist(Boolean(state.lastDrinkTimestamp && m.daysSince < 3));
+      renderChecklist(Boolean(m.hasDrinkTime && m.daysSince < 3));
 
       const wBadge = document.getElementById('dashWorkoutBadge');
       const wTag = document.getElementById('workoutStatusTag');
@@ -752,14 +732,14 @@
       const fat = document.getElementById('fatBurnStatus');
       const wAdvice = document.getElementById('workoutAdviceText');
 
-      if (!state.lastDrinkTimestamp || m.hoursSince >= 48) {
+      if (!m.hasDrinkTime || m.hoursSince >= 48) {
         wBadge.textContent = '🏋️ 오늘 운동 가이드: 고중량 · 스텝밀 고강도 OK';
         wBadge.className = 'mt-4 w-full py-2.5 px-3 rounded-xl bg-emerald-500/12 border border-emerald-500/25 text-xs font-semibold text-emerald-500';
         wTag.textContent = '고강도 최적';
         wTag.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500';
         mps.textContent = '정상 100%'; mps.className = 'font-bold text-emerald-500 mt-0.5';
         fat.textContent = '정상 연소 중'; fat.className = 'font-bold text-emerald-500 mt-0.5';
-        wAdvice.textContent = '근단백질 합성과 지방 연소 효율이 모두 정상입니다. 평소 강도로 웨이트와 스텝밀을 진행하셔도 좋습니다.';
+        wAdvice.textContent = '근단백질 합성과 지방 연소 효율이 모두 정상입니다.';
       } else if (m.hoursSince >= 24) {
         wBadge.textContent = '💪 오늘 운동 가이드: 중강도 · 볼륨 조절 권장';
         wBadge.className = 'mt-4 w-full py-2.5 px-3 rounded-xl bg-amber-500/12 border border-amber-500/25 text-xs font-semibold text-amber-500';
@@ -767,7 +747,7 @@
         wTag.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500';
         mps.textContent = '회복 중 (~80%)'; mps.className = 'font-bold text-amber-500 mt-0.5';
         fat.textContent = '정상 연소 진입'; fat.className = 'font-bold text-emerald-500 mt-0.5';
-        wAdvice.textContent = '해독은 끝났지만 근단백질 합성은 회복 중입니다. 무리한 고중량보다는 적정 중량과 수분 보충을 챙기세요.';
+        wAdvice.textContent = '해독은 끝났지만 근단백질 합성은 회복 중입니다. 적정 중량과 수분 보충을 챙기세요.';
       } else {
         wBadge.textContent = '🚶 오늘 운동 가이드: 저강도 유산소 · 스트레칭 위주';
         wBadge.className = 'mt-4 w-full py-2.5 px-3 rounded-xl bg-rose-500/12 border border-rose-500/25 text-xs font-semibold text-rose-500';
@@ -775,11 +755,11 @@
         wTag.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500';
         mps.textContent = '합성 저하 (~70%)'; mps.className = 'font-bold text-rose-500 mt-0.5';
         fat.textContent = '지방 연소 억제'; fat.className = 'font-bold text-rose-500 mt-0.5';
-        wAdvice.textContent = '알코올 분해가 최우선이라 근성장 효율과 지방 연소가 일시 저하됩니다. 가볍게 땀만 빼세요.';
+        wAdvice.textContent = '알코올 분해가 최우선이라 근성장 효율과 지방 연소가 일시 저하됩니다.';
       }
 
       document.getElementById('detoxPercentText').textContent = `${Math.floor(m.detoxPct)}%`;
-      document.getElementById('dashLastDrinkText').textContent = state.lastDrinkTimestamp
+      document.getElementById('dashLastDrinkText').textContent = m.hasDrinkTime
         ? `최근 음주: ${new Date(state.lastDrinkTimestamp).toLocaleString('ko-KR')}`
         : '최근 음주 기록 없음';
 
@@ -798,13 +778,14 @@
         const lk = key.toLowerCase();
         document.getElementById(`score${key}`).textContent = `${Math.round(m[lk])}%`;
         document.getElementById(`bar${key}`).style.width = `${m[lk]}%`;
-        document.getElementById(`desc${key}`).textContent = getMedicalComment(lk, m[lk], m.daysSince);
+        document.getElementById(`desc${key}`).textContent = getMedicalComment(lk, m[lk], m.daysSince, m.hasDrinkTime);
       });
 
       renderCalendar();
       renderWeekdayHeatmap();
     }
 
+    // 미기록 날짜는 무조건 '미기록'으로 표시 (금주로 자동 변환 금지)
     function renderCalendar() {
       const todayStr = toDateStr(new Date());
       document.getElementById('calTitle').textContent = `${calYear}년 ${calMonth + 1}월`;
@@ -824,17 +805,17 @@
       for (let d = 1; d <= daysInMonth; d++) {
         const ds = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const val = state.logs[ds];
-        let cls = 'sub-box text-sub', label = '미정';
+        let cls = 'sub-box text-sub', label = '미기록';
         if (val === 'drink') {
           const lv = state.drinkLevels[ds];
           cls = 'bg-amber-500/20 text-amber-500 border border-amber-500/50 font-bold';
           label = lv === 'light' ? '가볍게' : lv === 'heavy' ? '과음' : '음주';
-        } else if (val === 'clean' || (!val && ds < todayStr)) {
+        } else if (val === 'clean') {
           cls = 'bg-emerald-500/20 text-emerald-500 border border-emerald-500/40 font-semibold';
           label = '금주';
         } else if (ds === todayStr) {
           cls = 'sub-box border-2 border-emerald-500/50 font-semibold';
-          label = '미정';
+          label = '미기록';
         }
 
         const btn = document.createElement('button');
@@ -851,7 +832,7 @@
       }
     }
 
-    // 캘린더 모달 이벤트
+    // 캘린더 과거 날짜 수정 시 lastDrinkTimestamp(현재 타이머/컨디션/수면)는 절대 건드리지 않음
     const calEditModal = document.getElementById('calEditModal');
     document.getElementById('btnCloseCalEdit').onclick = () => calEditModal.classList.add('hidden');
     document.getElementById('calEditClean').onclick = () => {
@@ -871,13 +852,14 @@
         if (!editingDateStr) return;
         state.logs[editingDateStr] = 'drink';
         state.drinkLevels[editingDateStr] = btn.dataset.lv;
-        const dt = new Date(editingDateStr + 'T21:00:00').getTime();
-        if (!state.lastDrinkTimestamp || dt >= state.lastDrinkTimestamp) state.lastDrinkTimestamp = dt;
+        // 오늘 날짜일 때만 현재 타이머 갱신, 과거 날짜 수정 시에는 타이머 보호
+        if (editingDateStr === toDateStr(new Date())) {
+          state.lastDrinkTimestamp = Date.now();
+        }
         saveState(); calEditModal.classList.add('hidden'); renderAll();
       };
     });
 
-    // 음주 계산기 상태 & 단축 버튼
     const calcCounts = { soju: 0, kaoliang: 0, beer: 0 };
     function updateBacPreview() {
       const w = state.weightKg || 59;
@@ -917,28 +899,6 @@
         row('대사·체중 (30일)', cur.meta, 10 * mult) +
         row('간 회복도 (60일)', cur.liver, 7 * mult) +
         `<div class="pt-2 mt-1 border-t border-slate-500/20 flex justify-between text-amber-500"><span>이번 달 목표</span><b>${mc.drink}회 → ${mc.drink + 1} / ${limit}회</b></div>`;
-    }
-
-    function checkYesterdayPrompt() {
-      const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
-      const yStr = toDateStr(yesterday), todayStr = toDateStr(new Date());
-      if (state.logs[yStr] || state.lastPromptDismissed === todayStr) return;
-
-      document.getElementById('yesterdayModalDate').textContent = `${yStr} 기록이 비어 있습니다. 어제 술을 드셨나요?`;
-      const modal = document.getElementById('yesterdayModal');
-      modal.classList.remove('hidden'); modal.classList.add('flex');
-      document.getElementById('modalYesterdayClean').onclick = () => {
-        state.logs[yStr] = 'clean'; saveState(); modal.classList.add('hidden'); renderAll();
-      };
-      document.getElementById('modalYesterdayDrink').onclick = () => {
-        state.logs[yStr] = 'drink'; state.drinkLevels[yStr] = 'normal';
-        const dt = new Date(yStr + 'T21:00:00').getTime();
-        if (!state.lastDrinkTimestamp || dt >= state.lastDrinkTimestamp) state.lastDrinkTimestamp = dt;
-        saveState(); modal.classList.add('hidden'); renderAll();
-      };
-      document.getElementById('modalYesterdaySkip').onclick = () => {
-        state.lastPromptDismissed = todayStr; saveState(); modal.classList.add('hidden');
-      };
     }
 
     document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -1003,8 +963,8 @@
       if (!val) return alert('날짜와 시간을 선택해 주세요.');
       const ts = new Date(val).getTime();
       if (isNaN(ts)) return alert('올바른 날짜 형식이 아닙니다.');
-      state.lastDrinkTimestamp = ts; state.logs[toDateStr(new Date(ts))] = 'drink';
-      saveState(); renderAll(); alert('적용되었습니다.');
+      state.lastDrinkTimestamp = ts;
+      saveState(); renderAll(); alert('최근 음주 일시가 적용되었습니다.');
     };
     document.getElementById('btnExportJson').onclick = () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -1018,27 +978,29 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          state = JSON.parse(reader.result);
-          if (!state.logs) state.logs = {};
-          if (!state.drinkLevels) state.drinkLevels = {};
-          if (!state.checklist) state.checklist = {};
-          if (typeof state.monthlyLimit !== 'number') state.monthlyLimit = 4;
-          if (typeof state.weightKg !== 'number') state.weightKg = 59;
-          if (!state.theme) state.theme = 'dark';
-          saveState(); renderAll(); alert('백업 데이터를 불러왔습니다.');
-        } catch (err) { alert('올바른 JSON 백업 파일이 아닙니다.'); }
+          const parsed = JSON.parse(reader.result);
+          state = normalizeState(parsed);
+          saveState();
+          renderAll();
+          const count = Object.keys(state.logs).length;
+          alert(`백업 데이터를 불러왔습니다. (복구된 날짜 기록: ${count}건)`);
+        } catch (err) {
+          alert('올바른 JSON 백업 파일이 아닙니다.');
+        }
       };
       reader.readAsText(file);
+      e.target.value = '';
     };
     document.getElementById('btnResetAll').onclick = () => {
-      if (confirm('정말 모든 기록을 삭제할까요? 이 작업은 되돌릴 수 없습니다.')) {
+      if (confirm('정말 모든 기록을 삭제할까요?\n삭제된 날짜는 금주가 아닌 "미기록" 상태로 초기화됩니다.')) {
         localStorage.removeItem(STORAGE_KEY);
-        state = loadState(); renderAll();
+        state = createEmptyState();
+        saveState();
+        renderAll();
       }
     };
 
     renderAll();
-    checkYesterdayPrompt();
     setInterval(renderAll, 60000);
   </script>
 </body>
